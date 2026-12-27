@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OOBEH Country House · Sito navigabile (Accampamento)</title>
+<meta name="description" content="OOBEH Country House — Bed and Breakfast rurale in una dimora del 1625 a Vedriano di Canossa (Appennino Reggiano). Camere d'arte, Il Tempietto, permacultura, volontariato e ospitalità autentica.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* === 1. PALETTE & BASE ORIGINALE "ACCAMPAMENTO" === */
+:root{
+  --bg:#FAF8F4;
+  --sand:#E6D5C0;
+  --bosco:#2E5341;
+  --verde:#53A576;
+  --terra:#9E5532;
+  --ink:#2B2926;
+  --card:#fff;
+  --h:#2E5341;
+  --line:#e3d9ca;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1a17;--sand:#332c24;--ink:#efe8de;--card:#26231f;--h:#9ad0ae;--line:#3d362d;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1a17;--sand:#332c24;--ink:#efe8de;--card:#26231f;--h:#9ad0ae;--line:#3d362d;color-scheme:dark;
+}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;color:var(--h);line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:600}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:600}
+h3{font-size:1.5rem;font-weight:600}
+a{color:var(--h)}
+p{margin:0 0 1em}
+
+/* === 2. HEADER A RIGA UNICA, MEGA-DRAWER STILE UBER & BLOCCO DESTRA === */
+header{
+  position:sticky;top:0;z-index:50;
+  background:#2E5341;border-bottom:1px solid rgba(230,213,192,.18);
+  padding-top:env(safe-area-inset-top,0px);
+  box-shadow:0 2px 14px rgba(0,0,0,.14);
+}
+.hb{
+  max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;padding:10px 16px;position:relative;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  font:600 1.35rem 'Cormorant Garamond',serif;letter-spacing:.12em;color:#FAF8F4;flex-shrink:0;
+}
+.logo small{font:500 .6rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.18em;display:block;opacity:.82;color:#E6D5C0}
+
+nav.main-nav{display:flex;align-items:center;gap:4px;flex:1;justify-content:center}
+.nav-item{position:relative;display:flex;align-items:center}
+.nav-link{
+  white-space:nowrap;text-decoration:none;font-weight:500;font-size:.92rem;
+  padding:8px 12px;border-radius:20px;color:#E6D5C0;display:inline-flex;align-items:center;gap:5px;
+  transition:background .18s,color .18s;cursor:pointer;
+}
+.nav-link:hover,.nav-link.on,.nav-item.open .nav-link{background:rgba(250,248,244,.16);color:#fff}
+.nav-caret{
+  background:none;border:0;color:#E6D5C0;cursor:pointer;padding:4px 6px;border-radius:12px;
+  display:inline-flex;align-items:center;justify-content:center;transition:transform .2s,background .18s;
+}
+.nav-caret:hover{background:rgba(250,248,244,.14);color:#fff}
+.nav-item.open .nav-caret{transform:rotate(180deg);color:#fff}
+
+/* Blocco destro: IT | EN + Prenota sopra, avviso inglese evidenziato sotto */
+.header-right-stack{
+  display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;
+}
+.header-top-row{display:flex;align-items:center;gap:10px}
+.lang{font-size:.82rem;color:#E6D5C0;white-space:nowrap}
+.lang b{color:#FAF8F4}
+.lang-notice{
+  font-size:.72rem;font-weight:600;letter-spacing:.02em;
+  background:#E6D5C0;color:#2B2926;
+  border:1px solid #d4b895;border-radius:20px;
+  padding:3px 10px;line-height:1.25;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+
+/* Mega-drawer stile Uber (solo desktop per Ospitalità e Cosa facciamo?) */
+.mega-backdrop{
+  display:none;position:fixed;inset:0;top:72px;background:rgba(28,26,23,.42);z-index:40;
+}
+.mega-backdrop.show{display:block}
+.mega-panel{
+  display:none;position:fixed;left:50%;transform:translateX(-50%);top:78px;
+  width:min(960px,calc(100vw - 32px));
+  background:var(--bg);color:var(--ink);
+  border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 20px 50px rgba(28,26,23,.26);
+  z-index:60;padding:24px;
+}
+.mega-panel.open{display:block;animation:megaIn .18s ease-out}
+@keyframes megaIn{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
+.mega-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:stretch}
+.mega-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mega-card{
+  display:block;text-decoration:none;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;transition:transform .15s,border-color .15s,box-shadow .15s;
+}
+.mega-card:hover{transform:translateY(-2px);border-color:var(--terra);box-shadow:0 6px 18px rgba(43,41,38,.09)}
+.mega-card b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.22rem;color:var(--h);margin-bottom:2px}
+.mega-card small{display:block;font-size:.8rem;opacity:.82;line-height:1.35}
+.mega-side{
+  background:var(--sand);border-radius:16px;padding:18px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+}
+.mega-side h4{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--h);margin:0 0 6px}
+.mega-side p{font-size:.86rem;margin:0 0 12px;line-height:1.45}
+.mega-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+
+/* Hamburger & Mobile Drawer (netta separazione desktop / mobile) */
+.menu-btn{
+  display:none;background:rgba(250,248,244,.14);border:1px solid rgba(230,213,192,.4);
+  color:#FAF8F4;border-radius:12px;padding:8px 11px;cursor:pointer;font-size:1.15rem;line-height:1;
+}
+.mobile-drawer{display:none}
+@media (min-width:901px){
+  .mobile-drawer{display:none !important}
+}
+@media (max-width:900px){
+  nav.main-nav,.mega-panel,.mega-backdrop{display:none !important}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .header-right-stack{gap:4px}
+  .lang-notice{font-size:.66rem;padding:2px 8px}
+  .mobile-drawer.open{
+    display:block;background:#254435;color:#FAF8F4;
+    border-top:1px solid rgba(230,213,192,.2);padding:14px 16px 20px;
+    max-height:calc(100vh - 76px);overflow-y:auto;
+  }
+  .mob-link{
+    display:flex;align-items:center;justify-content:space-between;width:100%;
+    text-decoration:none;color:#FAF8F4;font-weight:600;font-size:1rem;
+    padding:12px 10px;border-bottom:1px solid rgba(230,213,192,.14);background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;text-align:left;
+  }
+  .mob-sub{display:none;padding:6px 0 10px 14px}
+  .mob-sub.open{display:flex;flex-direction:column;gap:4px}
+  .mob-sub a{color:#E6D5C0;text-decoration:none;font-size:.92rem;padding:7px 10px;border-radius:10px}
+  .mob-sub a:hover{background:rgba(250,248,244,.1);color:#fff}
+}
+
+/* === 3. PULSANTI, LAYOUT & ELEMENTI ORIGINALI === */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--terra);color:#fff!important;font:600 .92rem 'Plus Jakarta Sans',sans-serif;
+  padding:11px 22px;border-radius:30px;text-decoration:none;border:2px solid var(--terra);cursor:pointer;
+  transition:transform .14s,opacity .14s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.o{background:none;color:var(--h)!important;border-color:var(--h)}
+.btn.off{opacity:.5;pointer-events:none;border-style:dashed}
+.btn.s{padding:7px 14px;font-size:.82rem}
+.btn.big{padding:15px 30px;font-size:1.02rem}
+.btn.inv{background:#FAF8F4;color:#2B2926!important;border-color:#FAF8F4}
+header .btn.s{padding:8px 18px;font-size:.88rem;border-color:#E6D5C0;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+
+main{min-height:70vh}
+.w{max-width:1160px;margin:auto;padding:56px 16px}
+.sand{background:var(--sand)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}.w{padding:40px 16px}}
+
+.eye{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:10px}
+.card{
+  background:var(--card);border-radius:16px;padding:20px;
+  box-shadow:0 2px 14px rgba(43,41,38,.07);border:1px solid var(--line);position:relative;
+}
+.card h3.t{color:var(--terra)}
+.badge{
+  width:42px;height:42px;border-radius:50%;background:var(--verde);color:#fff;
+  display:grid;place-items:center;margin-bottom:12px;
+}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.tags span{background:var(--sand);border-radius:14px;padding:3px 11px;font-size:.78rem;font-weight:600}
+
+/* Segnaposto foto */
+.ph{
+  background:repeating-linear-gradient(135deg,var(--sand),var(--sand) 12px,color-mix(in srgb,var(--sand) 80%,var(--bg)) 12px,color-mix(in srgb,var(--sand) 80%,var(--bg)) 24px);
+  border:2px dashed var(--terra);border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:12px;margin-bottom:14px;gap:3px;width:100%;color:var(--ink);
+}
+.ph b{color:var(--terra);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.ph small{font-size:.74rem;opacity:.82}
+.ph code{font-size:.72rem;word-break:break-all;background:var(--card);padding:2px 8px;border-radius:8px}
+
+.quote{
+  font:italic 500 clamp(1.3rem,3vw,1.9rem)/1.4 'Cormorant Garamond',serif;
+  color:var(--h);text-align:center;max-width:820px;margin:auto;
+}
+.room-lead{
+  font:italic 500 clamp(1.22rem,2.4vw,1.55rem)/1.45 'Cormorant Garamond',serif;
+  background:rgba(250,248,244,.14);
+  border-left:4px solid #E6D5C0;
+  padding:14px 18px;border-radius:0 14px 14px 0;
+  max-width:740px;margin:14px 0 20px;color:#FAF8F4;
+}
+.tw{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--card);font-size:.92rem;border-radius:12px;overflow:hidden}
+th{background:var(--bosco);color:#fff;text-align:left;padding:10px 12px;font-weight:600}
+td{padding:9px 12px;border-bottom:1px solid var(--line)}
+.box{border-left:4px solid var(--terra);background:var(--card);padding:16px 20px;border-radius:0 14px 14px 0;margin:20px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips a{border:1.5px solid #E6D5C0;border-radius:20px;padding:5px 14px;font-size:.85rem;font-weight:600;text-decoration:none;color:#E6D5C0}
+.chips a:hover{background:rgba(250,248,244,.14);color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;text-align:center;font-size:.85rem}
+.trust strong{display:block;font:600 1.6rem 'Cormorant Garamond',serif;color:var(--terra)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+
+form label{display:block;font-weight:600;font-size:.86rem;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.ck{display:flex;gap:10px;font-size:.84rem;margin:10px 0;align-items:flex-start}
+.ck input{width:auto;margin-top:5px}
+
+/* Hero Accampamento & Anello Home */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 62%,#9E5532 0,#2E5341 62%);
+  color:#FAF8F4;
+}
+.hero h1,.hero h2,.hero h3,.hero .quote{color:#FAF8F4}
+.hero .eye{color:#E6D5C0}
+.hero a:not(.btn):not(.tn){color:#E6D5C0}
+.hero .ph{color:#2B2926}
+.hero .btn.o{color:#FAF8F4!important;border-color:#E6D5C0}
+.hero .tags span{background:rgba(250,248,244,.18);color:#FAF8F4}
+
+.ring{position:relative;max-width:680px;aspect-ratio:1;margin:48px auto 24px}
+.rr{position:absolute;border:1px solid rgba(230,213,192,.4);border-radius:50%;pointer-events:none}
+.oc{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  text-align:center;font:600 30px 'Cormorant Garamond',serif;letter-spacing:.14em;
+  pointer-events:none;
+}
+.tn{
+  position:absolute;z-index:3;width:27%;aspect-ratio:1;border-radius:50%;
+  background:#FAF8F4;color:#2B2926;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;font:500 13px/1.3 'Plus Jakarta Sans',sans-serif;
+  padding:10px;text-decoration:none;transform:translate(-50%,-50%);cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,.18);transition:background .16s,transform .16s;
+}
+.tn b{font:600 24px/1.1 'Cormorant Garamond',serif;color:#2E5341}
+.tn:hover{background:#E6D5C0;transform:translate(-50%,-50%) scale(1.04)}
+@media(max-width:560px){.tn small{display:none}.tn b{font-size:16px}.oc{font-size:22px}}
+
+/* === 4. BANNER FOTOGRAFICO AUTOMATICO CAMERE & TEMPIETTO === */
+.slider{
+  position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:var(--sand);margin-bottom:24px;box-shadow:0 8px 26px rgba(43,41,38,.12);
+}
+.slider-track{position:relative;aspect-ratio:16/8;min-height:240px}
+@media(max-width:640px){.slider-track{aspect-ratio:4/3}}
+.slide{
+  position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .65s ease;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:28px;
+  background:repeating-linear-gradient(135deg,var(--sand),var(--sand) 14px,color-mix(in srgb,var(--sand) 82%,var(--bg)) 14px,color-mix(in srgb,var(--sand) 82%,var(--bg)) 28px);
+  color:var(--ink);
+}
+.slide.active{opacity:1;pointer-events:auto}
+.slide b{color:var(--terra);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.slide h4{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,2rem);color:var(--h);margin:0 0 8px}
+.slide code{font-size:.76rem;background:var(--card);padding:4px 10px;border-radius:10px;border:1px solid var(--line)}
+.slider-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:40px;height:40px;border-radius:50%;border:1px solid rgba(250,248,244,.5);
+  background:rgba(46,83,65,.82);color:#FAF8F4;font-size:1.2rem;cursor:pointer;
+  display:grid;place-items:center;
+}
+.slider-arrow.prev{left:12px}
+.slider-arrow.next{right:12px}
+.slider-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--card);padding:10px 16px;border-top:1px solid var(--line);font-size:.84rem;
+}
+.slider-dots{display:flex;gap:7px;align-items:center}
+.slider-dot{
+  width:10px;height:10px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;
+}
+.slider-dot.active{background:var(--terra);transform:scale(1.2)}
+
+/* === 5. ICONE SVG LISTE, BOX COLAZIONE, AVVISO STANZA CHIUSA, LISTINO === */
+.icon-list{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:11px}
+.icon-list li{display:flex;align-items:flex-start;gap:12px;line-height:1.55}
+.ic{
+  width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--sand) 75%,var(--bg));
+  color:var(--terra);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.ic.bosco{color:var(--bosco)}
+
+.info-box{
+  background:color-mix(in srgb,var(--sand) 55%,var(--card));
+  border:1.5px solid var(--terra);border-radius:16px;padding:18px 20px;margin-top:18px;
+}
+.info-box-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.info-box-head h3{margin:0;font-size:1.35rem;color:var(--terra)}
+.breakfast-note{
+  display:block;text-align:center;margin-top:12px;
+  padding:10px 14px;border-radius:12px;
+  background:var(--card);border:1px dashed var(--terra);
+  font:italic 600 1.18rem/1.35 'Cormorant Garamond',serif;color:var(--h);
+}
+
+.closed-banner{
+  background:#7c2d12;color:#FAF8F4;border:2px solid #E6D5C0;border-radius:16px;
+  padding:22px 24px;text-align:center;margin-bottom:24px;box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.closed-banner strong{
+  display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,4vw,2.4rem);
+  letter-spacing:.08em;margin-bottom:4px;
+}
+
+.rhythm-card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;
+}
+.rhythm-ico{
+  width:48px;height:48px;border-radius:50%;background:var(--sand);color:var(--bosco);
+  display:grid;place-items:center;margin:0 auto 10px;
+}
+.rhythm-card strong{display:block;font:600 1.45rem 'Cormorant Garamond',serif;color:var(--terra)}
+.rule-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rule-head h3{margin:0}
+
+.selected-pill{
+  background:color-mix(in srgb,var(--sand) 65%,var(--card));
+  border:1.5px solid var(--terra);border-radius:12px;padding:10px 14px;margin:10px 0 4px;
+  font-size:.88rem;
+}
+.selected-pill b{color:var(--terra)}
+
+.hub{display:block;text-decoration:none;color:inherit;transition:transform .15s}
+.hub:hover{transform:translateY(-4px)}
+.hub h3{font-size:1.75rem}
+.hub .go{font-weight:700;color:var(--h);text-decoration:underline}
+
+.step{display:flex;gap:12px;margin:10px 0}
+.step b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-size:.85rem}
+
+.band{background:#9E5532;color:#fff}
+.band h2{color:#fff}
+.fab{
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;
+  background:#9E5532;color:#fff;border:2px solid #E6D5C0;padding:14px 24px;
+  border-radius:40px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3);
+}
+footer{background:var(--bosco);color:#eee8dc;padding:44px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+footer a{color:#fff}
+footer .f{max-width:1160px;margin:auto}
+footer h3{color:#fff;font-size:1.25rem}
+dialog{border:0;border-radius:16px;max-width:600px;width:92%;background:var(--card);color:var(--ink);padding:24px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+</style>
+</head>
+<body>
+
+<!-- HEADER A RIGA UNICA (SENZA BARRA #sub) -->
+<header id="site-header">
+  <div class="hb">
+    <a class="logo" href="#home" aria-label="OOBEH Country House Home">
+      <!-- Logo SVG inline ad alta fedeltà (senza PERMACULTURE) -->
+      <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
+        <path d="M34 9.5A18 18 0 1 0 39 22" fill="none" stroke="#E6D5C0" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M19 35c0-7.5 1.2-12 5.5-17.5M25.5 35c0-7.5-1.2-12-5.5-17.5M22 23.5c-3.2-2.6-5.8-5.2-7.5-9M22 21.5c3.2-2.6 5.8-5.2 7.5-8.5" fill="none" stroke="#FAF8F4" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="14" cy="13.5" r="2.8" fill="#E6D5C0"/>
+        <circle cx="30" cy="12.5" r="2.8" fill="#E6D5C0"/>
+        <circle cx="22.5" cy="9.5" r="2.6" fill="#FAF8F4"/>
+      </svg>
+      <span>OOBEH<small>COUNTRY HOUSE</small></span>
+    </a>
+
+    <nav class="main-nav" id="nav" aria-label="Navigazione principale"></nav>
+
+    <div class="header-right-stack">
+      <div class="header-top-row">
+        <span class="lang"><b>IT</b> | <span title="Versione inglese in preparazione">EN</span></span>
+        <a class="btn s" href="#contatti">Prenota</a>
+        <button class="menu-btn" id="mobBtn" aria-label="Apri menu" aria-expanded="false">☰</button>
+      </div>
+      <div class="lang-notice">EN · Versione inglese in preparazione</div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer (chiuso di default, nascosto su desktop >900px) -->
+  <div class="mobile-drawer" id="mobDrawer" aria-label="Menu mobile"></div>
+</header>
+
+<!-- Mega-Drawer stile Uber (solo per Ospitalità e Cosa facciamo? su desktop) -->
+<div class="mega-backdrop" id="megaBackdrop"></div>
+<div class="mega-panel" id="megaPanel" role="region" aria-label="Menu rapido"></div>
+
+<main id="m"></main>
+
+<footer>
+  <div class="f">
+    <div class="g3">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <svg width="38" height="38" viewBox="0 0 44 44" aria-hidden="true">
+            <path d="M34 9.5A18 18 0 1 0 39 22" fill="none" stroke="#E6D5C0" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M19 35c0-7.5 1.2-12 5.5-17.5M25.5 35c0-7.5-1.2-12-5.5-17.5M22 23.5c-3.2-2.6-5.8-5.2-7.5-9M22 21.5c3.2-2.6 5.8-5.2 7.5-8.5" fill="none" stroke="#FAF8F4" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="14" cy="13.5" r="2.8" fill="#E6D5C0"/>
+            <circle cx="30" cy="12.5" r="2.8" fill="#E6D5C0"/>
+            <circle cx="22.5" cy="9.5" r="2.6" fill="#FAF8F4"/>
+          </svg>
+          <div>
+            <strong style="font:600 1.25rem 'Cormorant Garamond',serif;letter-spacing:.12em;color:#FAF8F4;display:block">OOBEH</strong>
+            <small style="font-size:.62rem;letter-spacing:.16em;color:#E6D5C0">COUNTRY HOUSE</small>
+          </div>
+        </div>
+        <p>Bed &amp; Breakfast familiare<br>Località Casale di Vedriano, Via Vedriano 83<br>42026 Canossa (RE)</p>
+      </div>
+
+      <div>
+        <h3>Dati struttura</h3>
+        <p>Titolare: Soheil Tayebi Rad<br>C.F. TYBSHL87E03Z224L<br>CIN: IT035018C1DTC967ZI<br>CIR: 035018-BB-00015<br>OOBEH APS: in fase di avvio</p>
+        <p><a href="#" data-d="priv">Privacy Policy</a> · <a href="#" data-d="cook">Cookie Policy</a> · <a href="#contatti" data-s="doc">Documenti scaricabili</a></p>
+      </div>
+
+      <div>
+        <h3>Contatti</h3>
+        <p>
+          Email: <a href="mailto:info@oobeh.it"><b>info@oobeh.it</b></a><br>
+          Fisso: <a href="tel:+3905221232022">+39 0522 123 2022</a><br>
+          <a target="_blank" rel="noopener" href="https://wa.me/393886253511" style="display:inline-flex;align-items:center;gap:6px;margin-top:4px"><svg width="18" height="18" style="width:18px;height:18px;flex-shrink:0;display:inline-block;vertical-align:middle;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M16.7 14.3c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4 0-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z" fill="#fff"/></svg> WhatsApp Soheil: +39 388 625 3511</a><br>
+          <a target="_blank" rel="noopener" href="https://wa.me/393209627690" style="display:inline-flex;align-items:center;gap:6px;margin-top:4px"><svg width="18" height="18" style="width:18px;height:18px;flex-shrink:0;display:inline-block;vertical-align:middle;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M16.7 14.3c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4 0-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z" fill="#fff"/></svg> WhatsApp Elena: +39 320 962 7690</a>
+        </p>
+        <p><a target="_blank" rel="noopener" href="https://www.instagram.com/oobeh_country_house">Instagram</a> · <a target="_blank" rel="noopener" href="https://www.booking.com/hotel/it/oobeh-country-house.it.html">Booking</a> · <a target="_blank" rel="noopener" href="https://ecobnb.it/IT-province-of-reggio-emilia/bed-breakfast/oobeh-country-house-ospitalita-rurale/n2gVS">Ecobnb</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#contatti" data-s="f">Prenota</a>
+<dialog id="dlg"><div id="dc"></div><p style="margin-top:16px"><button class="btn s" onclick="document.getElementById('dlg').close()">Chiudi</button></p></dialog>
+
+<script>
+/* === COSTANTI, LINK UFFICIALI & ICONA WHATSAPP 18x18 === */
+const WA1='https://wa.me/393886253511';
+const WA2='https://wa.me/393209627690';
+const BK='https://www.booking.com/hotel/it/oobeh-country-house.it.html';
+const EC='https://ecobnb.it/IT-province-of-reggio-emilia/bed-breakfast/oobeh-country-house-ospitalita-rurale/n2gVS';
+const IG='https://www.instagram.com/oobeh_country_house';
+const GM='https://www.google.com/maps/search/?api=1&query=Via+Vedriano+83+42026+Canossa+RE';
+const WA_ICO='<svg width="18" height="18" style="width:18px;height:18px;flex-shrink:0;display:inline-block;vertical-align:middle;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M16.7 14.3c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4 0-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z" fill="#fff"/></svg>';
+
+/* === SET ICONE SVG MINIMALI (BOSCO / TERRACOTTA) === */
+const ICO={
+  shower:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l4 4m0 0a5 5 0 0 1 7 7L8 8zm5 10v2m4-4v2m-8-1v2"/></svg>',
+  art:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M14 16a2 2 0 0 0 2-2"/></svg>',
+  bath:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zm3 0V6a2 2 0 0 1 4 0"/></svg>',
+  bed:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7v11m18-6v6M3 14h18M3 11h7a3 3 0 0 1 3 3"/></svg>',
+  trail:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19l5-10 4 6 3-4 4 8H4z"/></svg>',
+  wifi:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg>',
+  towel:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M6 15h12M9 8h6"/></svg>',
+  paw:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="1.5"/><circle cx="12" cy="7.5" r="1.5"/><circle cx="16" cy="9" r="1.5"/><path d="M12 12c-3 0-4.5 2-4.5 4s1.5 2.5 4.5 2.5 4.5-.5 4.5-2.5-1.5-4-4.5-4z"/></svg>',
+  coffee:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-5zm12 1h2a2 2 0 0 1 0 4h-2M8 6V4m4 2V4"/></svg>',
+  yoga:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="6" r="2"/><path d="M5 17c3-2 5-2 7-2s4 0 7 2M12 10v5m-4-2l4-2 4 2"/></svg>',
+  users:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19a6 6 0 0 1 12 0m2 0a4.5 4.5 0 0 1 4-4.5"/></svg>',
+  leaf:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19c2-9 8-14 15-14 0 7-5 13-14 14zM5 19l6-6"/></svg>',
+  home:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9z"/></svg>',
+  key:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9m-3 0v3m-3-3v2"/></svg>',
+  moon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/></svg>',
+  flame:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c2 3 5 5.5 5 9.5a5 5 0 0 1-10 0c0-2.5 1.5-4.5 3-6.5 0 2 1 3 2 3 0-2 0-4 0-6z"/></svg>'
+};
+const ic=(k,cls='')=>`<span class="ic ${cls}" aria-hidden="true">${ICO[k]||ICO.leaf}</span>`;
+const iconList=arr=>`<ul class="icon-list">${arr.map(x=>`<li>${ic(x[0],x[2]||'')}<span>${x[1]}</span></li>`).join('')}</ul>`;
+
+/* === HELPER HTML, FOTO SEGNAPOSTO & PDF GOOGLE DRIVE === */
+const ph=(f,r='3/2')=>{const a=f||['Archivio OOBEH','da scegliere'];return`<div class="ph" style="aspect-ratio:${r}"><b>Foto · segnaposto</b><small>${a[0]}</small><code>${a[1]}</code></div>`;};
+const F={
+  persian:['02 - Ospitalità / Foto / Persian Room','img/camere/persian-room-01.jpg'],
+  scia:['02 - Ospitalità / Foto / Camera dello Scià','img/camere/camera-scia-01.jpg'],
+  art:['02 - Ospitalità / Foto / Camera dell’Artista','img/camere/camera-artista-01.jpg'],
+  singola:['02 - Ospitalità / Foto / Stanza Singola','img/camere/stanza-singola-01.jpg'],
+  temp:['02 - Ospitalità / Foto / Sala Multifunzionale (Il Tempietto)','img/spazi/il-tempietto-01.jpg'],
+  lady:['02 - Ospitalità / Foto / Lady (Amici a 4 zampe)','img/chi-siamo/lady-01.jpg'],
+  col:['02 - Ospitalità / Foto / Colazione','img/colazione/pane-di-lucia.jpg'],
+  ter:['05 - Territorio / Paesaggi e dintorni a casa','img/territorio/vedriano-colline.jpg'],
+  mappa:['06 - Contatti','img/contatti/mappa-come-arrivare.jpg'],
+  vol:['03 - Cosa facciamo / 01 - Volontari','img/progetti/volontari-01.jpg'],
+  perm:['03 - Cosa facciamo / 02 - Permacultura','img/progetti/permacultura-01.jpg'],
+  bio:['03 - Cosa facciamo / 03 - Bioedilizia','img/progetti/bioedilizia-01.jpg'],
+  arte:['03 - Cosa facciamo / 04 - Progetto Artistico Circolare','img/progetti/arte-circolare-01.jpg']
+};
+const T=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const L=(l,u)=>`<a class="btn o s" target="_blank" rel="noopener" href="${u}">${l}</a>`;
+const waBtn=(l,u,cls='btn o s')=>`<a class="${cls}" target="_blank" rel="noopener" href="${u}">${WA_ICO}<span>${l}</span></a>`;
+const pdf=(l,id)=>`<a class="btn o s" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${id}/view">⬇ ${l}</a>`;
+
+const DOC=[
+  ['list','Listino prezzi','1_PnSxrIbrDi2FFWwhd3GqXDQPHrPVV5p','1N9DOALwBMk0BYlsrQT1UMnJ1ob7rp4V9'],
+  ['reg','Regole della Casa','1wXMd0umlwBcxHYoD-tDUsro3oBnkQxNe','1zfNIFd9PB_HY1AkE-24BRA4GGvbkn4SK'],
+  ['col','Menu colazione','1XaLnKGTVoSwTBy9uVWjzPDWV3DI5Ux4W',''],
+  ['arr','Come arrivare','1ToHLxyY2vFeO9ZXhlMAVKgHO3gZoKBHI','1TsNWuz7LIrRugvr32YCqqbmw7XnHG7B-'],
+  ['stufa-scia','Stufa Camera dello Scià','15ibk4HrQMeSnZf0Q8rwqm4QDlialtQ-M','','IT'],
+  ['stufa-persian','Stufa Persian Room','1VxQ9lN8KdL-zswxWM0Q_Q708ZQODjvgJ','','IT'],
+  ['stufa-sala','Cucina economica della sala','1HefIW2CJ6DZqj1Dmn3_yQ9RUQ7tzZfBQ','','IT'],
+  ['temp','Sala «Il Tempietto»','1f8ll_XIeS5r3RJzo91oRuPZu49r8hJus','1Ms7YfOKFJpW8TV2qcJJ95Q1qv635lTaA'],
+  ['vol','Manuale dei volontari','1jyDcD4q2hsfoBEIGI6z-c4GvQLmIT4PX','1R12ABFbAi4TcRLTBEotjqrm55MyeColA'],
+  ['terr','Guida al territorio','1LLqDApLjcRVCl0fjQBzjoyIPGb8Q98Nf','1Dlfr8vVlfkou24FJn6awT7rt67X9l5AI']
+];
+const pdfs=k=>{const d=DOC.find(x=>x[0]==k);return d[3]?pdf(d[1]+' (IT)',d[2])+' '+pdf(d[1]+' (EN)',d[3]):pdf(d[1]+' ('+(d[4]||'IT-EN')+')',d[2]);};
+const DLS=`<section class="w" id="doc"><h2>Documenti scaricabili</h2><p>PDF pronti da scaricare, in italiano e in inglese.</p><div class="g4">${DOC.map(d=>`<div class="card"><h3 style="font-size:1.2rem">${d[1]}</h3><p style="display:flex;flex-wrap:wrap;gap:6px;margin:0">${d[3]?pdf('IT',d[2])+pdf('EN',d[3]):pdf((d[4]||'IT-EN').replace('-',' · '),d[2])}</p></div>`).join('')}</div></section>`;
+const ext=`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${L('Booking.com',BK)}${L('Ecobnb',EC)}<span class="btn o s off">Airbnb · In arrivo</span>${waBtn('WhatsApp Soheil',WA1)}${waBtn('WhatsApp Elena',WA2)}${L('Instagram',IG)}</div>`;
+
+/* === BANNER FINALE BAND (SENZA BOOKING.COM, CON ICONA WHATSAPP 18x18) === */
+const BAND=`<section class="band"><div class="w" style="text-align:center"><h2>Prenota il tuo soggiorno da OOBEH</h2><p>Prenotazione diretta, senza commissioni: chiedi la disponibilità o contattaci su WhatsApp.</p><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px"><a class="btn big inv" href="#contatti" data-s="f">Chiedi la disponibilità</a>${waBtn('Contattaci via WhatsApp',WA1,'btn big inv')}</div></div></section>`;
+
+/* === DATI CAMERE, IL TEMPIETTO & TEAM === */
+const SC1=[['2','80 €','90 €','90 €'],['3','100 €','115 €','115 €'],['4','120 €','135 €','135 €'],['5 (base)','140 €','160 €','160 €'],['6 (con letto extra)','165 €','185 €','185 €']];
+const SC2=[['2','110 €','100 €','105 €','100 €'],['3','140 €','125 €','135 €','130 €'],['4','170 €','155 €','165 €','155 €'],['5','200 €','180 €','195 €','185 €'],['6','230 €','210 €','225 €','215 €']];
+const HAS_STOVE={persian:'stufa-persian',scia:'stufa-scia'};
+
+const RM={
+  persian:{
+    n:'Persian Room',
+    book:'Persian Room',
+    tg:['1–2 ospiti','Letto matrimoniale','Doccia a vista','Bagno privato chiuso'],
+    lead:'Intima e sospesa fuori dal tempo: il rifugio pensato per le coppie che vogliono lasciarsi sorprendere.',
+    slides:[
+      ['Persian Room · Vista principale','img/camere/persian-room-01.jpg','Il letto matrimoniale sotto il murale «Donna, Vita, Libertà» di Bahareh Farzad'],
+      ['Persian Room · Doccia a vista','img/camere/persian-room-02-doccia.jpg','Doccia aperta accanto alla miniatura persiana ispirata a «Khosrow e Shirin»'],
+      ['Persian Room · Bagno privato','img/camere/persian-room-03-bagno.jpg','Bagno privato chiuso con il murale floreale «Rinascita» di Claudio Dagrezio'],
+      ['Persian Room · Dettagli e calore','img/camere/persian-room-04-stufa.jpg','Pietra antica, legno recuperato e stufa a legna per le sere d’inverno']
+    ],
+    li:[
+      ['shower','Doccia aperta a vista, accanto alla miniatura persiana (negargari) di Bahareh Farzad, ispirata a «Khosrow e Shirin» di Nezami Ganjavi'],
+      ['art','Sulla parete del letto, il murale «Donna, Vita, Libertà» di Bahareh Farzad'],
+      ['bath','Bagno privato completamente chiuso e riservato, con il murale floreale «Rinascita» di Claudio Dagrezio'],
+      ['towel','Biancheria e asciugamani inclusi','bosco'],
+      ['wifi','Wi-Fi gratuito nelle aree comuni e in camera','bosco'],
+      ['paw','Cani di piccola e media taglia benvenuti (+10 € pulizia)','bosco']
+    ],
+    r:1
+  },
+  scia:{
+    n:'Camera dello Scià',
+    book:'Camera dello Scià',
+    tg:['2–5 posti letto (fino a 6 con letto extra)','Bagno privato esterno','Famiglie, gruppi e camminatori'],
+    lead:'Ampia e luminosa, per chi viaggia in famiglia, tra amici o a piedi lungo il Sentiero dei Ducati.',
+    slides:[
+      ['Camera dello Scià · Spazio e luce','img/camere/camera-scia-01.jpg','Ampia camera per famiglie, gruppi di amici e viandanti del Sentiero dei Ducati'],
+      ['Camera dello Scià · Murale Mirage','img/camere/camera-scia-02-mirage.jpg','Il grande murale «Mirage», dipinto a quattro mani da Bahareh Farzad e Karin'],
+      ['Camera dello Scià · Bagno privato esterno','img/camere/camera-scia-03-bagno.jpg','Bagno a uso esclusivo con il murale dell’Elafocentaura'],
+      ['Camera dello Scià · Posti letto','img/camere/camera-scia-04-letti.jpg','Letto matrimoniale, letto a castello e divano letto con vista sul borgo']
+    ],
+    li:[
+      ['bed','Letto matrimoniale, letto a castello e divano letto (fino a 6 posti con letto extra)'],
+      ['art','Il grande murale «Mirage», dipinto a quattro mani da Bahareh Farzad e Karin'],
+      ['bath','Bagno privato a uso esclusivo, fuori dalla camera (si attraversano la sala comune e il corridoio e si percorrono le scale), con il murale dell’Elafocentaura'],
+      ['trail','Camminatori del Sentiero dei Ducati: 35 € a posto letto in camerata condivisa, 55 € in camera matrimoniale'],
+      ['towel','Biancheria e asciugamani inclusi','bosco'],
+      ['wifi','Wi-Fi gratuito nelle aree comuni e in camera','bosco']
+    ],
+    r:2
+  },
+  artista:{
+    n:'Camera dell’Artista',
+    book:'Camera dell’Artista',
+    tg:['1–2 ospiti','Bagno privato interno'],
+    lead:'Luminosa e ispiratrice, per chi ama svegliarsi circondato dal colore e dalla vista sulle colline.',
+    slides:[
+      ['Camera dell’Artista · Colori e luce','img/camere/camera-artista-01.jpg','Motivi floreali geometrici dipinti da giovani artisti e volontari dalla Repubblica Ceca'],
+      ['Camera dell’Artista · Vista sulle colline','img/camere/camera-artista-02-vista.jpg','Risveglio lento tra le colline matildiche dell’Appennino Reggiano'],
+      ['Camera dell’Artista · Bagno privato','img/camere/camera-artista-03-bagno.jpg','Il murale cosmico di «Adamo ed Eva» dell’artista cileno Vartán'],
+      ['Camera dell’Artista · Dettagli artigianali','img/camere/camera-artista-04-dettagli.jpg','Arredi in legno recuperato e intonaci naturali in calce']
+    ],
+    li:[
+      ['art','Motivi floreali geometrici dipinti da giovani artisti e volontari dalla Repubblica Ceca'],
+      ['bath','Bagno privato interno con il murale cosmico di «Adamo ed Eva» dell’artista cileno Vartán'],
+      ['towel','Biancheria e asciugamani inclusi','bosco'],
+      ['wifi','Wi-Fi gratuito nelle aree comuni e in camera','bosco'],
+      ['paw','Cani di piccola e media taglia benvenuti (+10 € pulizia)','bosco']
+    ],
+    r:1
+  },
+  singola:{
+    n:'La Stanza Singola',
+    book:'',
+    tg:['1–2 ospiti','Bagno condiviso al piano terra','Attualmente chiusa'],
+    lead:'Un piccolo rifugio raccolto e poetico, adatto anche alle coppie. Attualmente chiusa e non prenotabile.',
+    slides:[
+      ['La Stanza Singola · Affresco di Leo','img/camere/stanza-singola-01.jpg','L’affresco dell’artista inglese Leo dedicato alla flora locale e alla chiesetta di Vedriano'],
+      ['La Stanza Singola · Atmosfera raccolta','img/camere/stanza-singola-02.jpg','Spazio intimo tra pietra antica e calce naturale'],
+      ['La Stanza Singola · Dettagli botanici','img/camere/stanza-singola-03.jpg','Campanule dell’Appennino dipinte a mano'],
+      ['La Stanza Singola · Borgo di Vedriano','img/camere/stanza-singola-04.jpg','Scorcio sul borgo di Casale di Vedriano']
+    ],
+    li:[
+      ['art','L’affresco dell’artista inglese Leo dedicato alla flora locale, alle campanule dell’Appennino e alla chiesetta di Vedriano'],
+      ['bath','Il bagno condiviso è al piano terra, raggiungibile scendendo quasi due piani di scale']
+    ],
+    r:0
+  }
+};
+
+const TEAM={
+  soheil:{
+    n:'Soheil Tayebi Rad',
+    role:'Oobehano · Artigiano Custode',
+    tg:['Iran 1987','Bio-costruttore','Progettista in Permacultura (PDC 72h)','Cucina italo-persiana'],
+    img:['04 - Chi Siamo / Foto Soheil','img/chi-siamo/soheil-01.jpg'],
+    bio:[
+      'Nato in Iran nel 1987, con studi in architettura e mani abituate alla pietra, alla calce e al legno. Soheil è l’artigiano custode che ha raccolto l’eredità della casa del 1625 per restaurarla passo dopo passo secondo la bioedilizia e il recupero creativo.',
+      'Progettista in permacultura (Attestato Internazionale PDC 72 ore) e impegnato nel percorso PTM dell’Accademia Italiana di Permacultura, unisce i lavori di casa, l’orto e la cucina italo-persiana alla poesia di Sa’di, Hafez e Rumi.'
+    ],
+    wa:WA1,
+    waLabel:'Scrivi a Soheil su WhatsApp',
+    links:[['Bioedilizia e Progetto Lavori','#cosa-bioedilizia'],['Permacultura e Agricoltura','#cosa-permacultura']]
+  },
+  elena:{
+    n:'Elena Burgio',
+    role:'Oobehana · Curatrice dell’Accoglienza e Anima Relazionale',
+    tg:['Emilia 1996','Azienda Agricola Oobeh','Progettista in Permacultura (PDC 72h)','Operatrice olistica in formazione'],
+    img:['04 - Chi Siamo / Foto Elena','img/chi-siamo/elena-01.jpg'],
+    bio:[
+      'Nata in Emilia nel 1996, ex educatrice e imprenditrice agricola titolare dell’Azienda Agricola Oobeh. Elena cura l’accoglienza, le relazioni con gli ospiti e la progettazione in permacultura (Attestato Internazionale PDC 72 ore).',
+      'Laureanda in Marketing e Organizzazione d’Impresa e operatrice olistica in formazione in Costellazioni Familiari e Sistemiche, accompagna OOBEH nel dialogo tra ospitalità lenta, natura e benessere.'
+    ],
+    wa:WA2,
+    waLabel:'Scrivi a Elena su WhatsApp',
+    links:[['Ospitalità e Camere','#ospitalita'],['Sala «Il Tempietto»','#il-tempietto']]
+  },
+  bahareh:{
+    n:'Bahareh Farzad',
+    role:'Oobehana · Co-fondatrice Artistica',
+    tg:['Pittrice & Illustratrice','Animatrice','Iran','Arte Circolare'],
+    img:['04 - Chi Siamo / Foto Bahareh','img/chi-siamo/bahareh-01.jpg'],
+    bio:[
+      'Pittrice, illustratrice e animatrice iraniana, Bahareh è parte della storia profonda di OOBEH fin dalle origini e ne ha plasmato l’identità visiva e poetica.',
+      'Le sue opere abitano le pareti della casa: il grande murale «Mirage» dipinto a quattro mani con Karin nella Camera dello Scià, «Donna, Vita, Libertà» e la miniatura persiana ispirata a «Khosrow e Shirin» nella Persian Room, e l’«Elafocentaura».'
+    ],
+    links:[['Persian Room','#camera-persian'],['Camera dello Scià','#camera-scia'],['Arte Circolare e OOBEH APS','#cosa-arte']]
+  },
+  lady:{
+    n:'Lady',
+    role:'La Cagnolina di Casa',
+    tg:['Amici a 4 zampe','Boschi di Vedriano','Stufa a legna'],
+    img:['02 - Ospitalità / Foto / Lady','img/chi-siamo/lady-01.jpg'],
+    bio:[
+      'Dolce, discreta e innamorata della vita lenta di campagna, Lady è la nostra cagnolina di casa: ti aspetta a casa per un primo incontro sereno, ama le passeggiate nei boschi di Vedriano e il tepore della stufa a legna d’inverno.',
+      'Se viaggi con il tuo cane di piccola o media taglia, segnalacelo alla prenotazione così prepariamo al meglio il loro saluto insieme.'
+    ],
+    links:[['Ospitalità · Amici a 4 zampe','#ospitalita'],['Listino e Guida della Casa','#listino-regole']]
+  }
+};
+
+/* === BANNER SLIDER AUTOMATICO (4,2s, PAUSA HOVER, PULIZIA TIMER) === */
+let sliderTimer=null;
+function stopSlider(){if(sliderTimer){clearInterval(sliderTimer);sliderTimer=null;}}
+function renderSlider(slides){
+  return`<div class="slider" id="roomSlider">
+    <div class="slider-track">
+      ${slides.map((s,i)=>`<div class="slide ${i===0?'active':''}" data-idx="${i}">
+        <b>Foto · segnaposto (${i+1}/${slides.length})</b>
+        <h4>${s[0]}</h4>
+        <p style="max-width:560px;margin:0 0 10px;font-size:.9rem">${s[2]}</p>
+        <code>${s[1]}</code>
+      </div>`).join('')}
+      <button class="slider-arrow prev" type="button" aria-label="Foto precedente">‹</button>
+      <button class="slider-arrow next" type="button" aria-label="Foto successiva">›</button>
+    </div>
+    <div class="slider-bar">
+      <span id="sliderCap">${slides[0][2]}</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="slider-dots">${slides.map((_,i)=>`<button type="button" class="slider-dot ${i===0?'active':''}" data-dot="${i}" aria-label="Vai alla foto ${i+1}"></button>`).join('')}</div>
+        <strong id="sliderCount" style="color:var(--terra);font-size:.82rem">1 / ${slides.length}</strong>
+      </div>
+    </div>
+  </div>`;
+}
+function initSlider(slides){
+  stopSlider();
+  const root=document.getElementById('roomSlider');
+  if(!root)return;
+  let idx=0;
+  const elSlides=root.querySelectorAll('.slide');
+  const elDots=root.querySelectorAll('.slider-dot');
+  const cap=document.getElementById('sliderCap');
+  const cnt=document.getElementById('sliderCount');
+  const go=n=>{
+    idx=(n+slides.length)%slides.length;
+    elSlides.forEach((s,i)=>s.classList.toggle('active',i===idx));
+    elDots.forEach((d,i)=>d.classList.toggle('active',i===idx));
+    if(cap)cap.textContent=slides[idx][2];
+    if(cnt)cnt.textContent=`${idx+1} / ${slides.length}`;
+  };
+  root.querySelector('.prev').onclick=()=>go(idx-1);
+  root.querySelector('.next').onclick=()=>go(idx+1);
+  elDots.forEach(d=>d.onclick=()=>go(+d.dataset.dot));
+  const start=()=>{stopSlider();sliderTimer=setInterval(()=>go(idx+1),4200);};
+  root.onmouseenter=stopSlider;
+  root.onmouseleave=start;
+  start();
+}
+
+/* === PAGINE DEDICATE: CAMERE, IL TEMPIETTO, LISTINO & GUIDA, TEAM === */
+const breakfastBox=`<div class="info-box">
+  <div class="info-box-head">${ic('coffee')}<h3>Colazione lenta con prodotti locali inclusa</h3></div>
+  <p style="margin-bottom:0">Moka tradizionale, pane fatto in casa da Lucia (<a target="_blank" rel="noopener" href="https://www.instagram.com/il_villino_della_luci/">@il_villino_della_luci</a>) e, nelle stagioni invernali, con la cucina economica accesa che scalda l’ambiente.</p>
+  <span class="breakfast-note">Ricordati di concordarci in anticipo l’orario di colazione.</span>
+</div>`;
+
+function roomPage(k){
+  const m=RM[k];
+  const lst=m.r===1
+    ? T(['Periodo','Notte'],[
+        ['Fascia Bassa feriale (dal 02/11 al 27/03)','90 €'],
+        ['Stagione Principale (dal 28/03 al 01/11)','110 €'],
+        ['Tutti i weekend dell’anno (venerdì e sabato)','110 €'],
+        ['Capodanno e Ferragosto (min. 2 notti)','140 €'],
+        ['1–2 gennaio (min. 2 notti)','120 €'],
+        ['Altre festività e ponti (min. 2 notti)','130 €']
+      ])
+    : m.r===2
+    ? '<p>Totale a notte per l’intera camera, in base al numero di ospiti.</p>'
+      + T(['Ospiti','Feriale (dal 02/11 al 27/03)','Stagione Principale (dal 28/03 al 01/11)','Tutti i weekend dell’anno (ven–sab)'],SC1)
+      + '<h3>Festività principali (min. 2 notti)</h3>'
+      + T(['Ospiti','Capodanno (31/12)','1–2/01','Ferragosto','Altre festività e ponti'],SC2)
+    : '<p>Al momento la stanza non è prenotabile.</p>';
+  const waMsg=encodeURIComponent(`Ciao OOBEH! Vorrei chiedere informazioni e disponibilità per ${m.n}.`);
+  return`<section class="hero"><div class="w">
+    <p><a href="#ospitalita">Ospitalità</a> / <span>${m.n}</span> · <a href="#ospitalita">← Torna a Ospitalità</a></p>
+    <div class="eye">Le Camere di OOBEH</div>
+    <h1>${m.n}</h1>
+    <div class="tags">${m.tg.map(x=>`<span>${x}</span>`).join('')}</div>
+    <div class="room-lead">${m.lead}</div>
+    ${m.r?`<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+      <a class="btn big" href="#contatti" data-book="${m.book}">Prenota ${m.n}</a>
+      ${waBtn('Richiedi via WhatsApp',WA1+'?text='+waMsg,'btn big inv')}
+    </div>`:''}
+  </div></section>
+  <section class="w">
+    ${k==='singola'?`<div class="closed-banner"><strong>STANZA ATTUALMENTE CHIUSA</strong><span>Questa stanza è temporaneamente non disponibile per le prenotazioni. Scopri le altre camere di OOBEH qui sotto.</span></div>`:''}
+    ${renderSlider(m.slides)}
+    <div class="card">
+      <h2>Cosa troverai</h2>
+      ${iconList(m.li)}
+      ${m.r?breakfastBox:''}
+    </div>
+  </section>
+  <section class="sand"><div class="w">
+    <h2>Tariffe</h2>
+    ${lst}
+    <p style="font-size:.9rem">Soggiorno settimanale a lungo termine: -10%. Cani piccola/media taglia: +10 € pulizia.</p>
+  </div></section>
+  <section class="w">
+    <h2>Documenti utili</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px">${['list',...(HAS_STOVE[k]?[HAS_STOVE[k]]:[]),'reg','col'].map(x=>pdfs(x)).join(' ')}</div>
+    <h3>Esplora gli altri spazi</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      ${Object.keys(RM).filter(x=>x!==k).map(x=>`<a class="btn o s" href="#camera-${x}">${RM[x].n}</a>`).join(' ')}
+      <a class="btn o s" href="#il-tempietto">Sala «Il Tempietto»</a>
+    </div>
+  </section>`;
+}
+
+const TEMPIETTO_SLIDES=[
+  ['Il Tempietto · Luce e silenzio','img/spazi/il-tempietto-01.jpg','Una stanza raccolta tra antiche mura in sasso e legno, immersa nel silenzio'],
+  ['Il Tempietto · Yoga e meditazione','img/spazi/il-tempietto-02.jpg','Spazio ideale per piccoli gruppi fino a 10 persone, pratiche olistiche e laboratori'],
+  ['Il Tempietto · Pause con prodotti locali','img/spazi/il-tempietto-03.jpg','Tisane dell’Appennino e merende con prodotti locali preparate su richiesta'],
+  ['Il Tempietto · Affaccio sulle colline matildiche','img/spazi/il-tempietto-04.jpg','Vista aperta sui boschi e sulle colline di Vedriano di Canossa']
+];
+function tempiettoPage(){
+  const waMsg=encodeURIComponent('Ciao OOBEH! Vorrei informazioni per la Sala Multifunzionale «Il Tempietto».');
+  return`<section class="hero"><div class="w">
+    <p><a href="#ospitalita">Ospitalità</a> / <span>Il Tempietto</span> · <a href="#ospitalita">← Torna a Ospitalità</a></p>
+    <div class="eye">Sala Multifunzionale</div>
+    <h1>«Il Tempietto»</h1>
+    <div class="tags"><span>Max 10 persone</span><span>Solo uso diurno</span><span>Mezza giornata (min. 4 h) o intera</span><span>Fino a -20% se pernotti</span></div>
+    <div class="room-lead">Una stanza raccolta, calda e silenziosa, tra antiche mura in sasso e legno: pensata per chi cerca ascolto, pratica e piccoli incontri autentici.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+      <a class="btn big" href="#contatti" data-book="Sala Multifunzionale «Il Tempietto»">Richiedi disponibilità</a>
+      ${waBtn('Richiedi via WhatsApp',WA1+'?text='+waMsg,'btn big inv')}
+    </div>
+  </div></section>
+  <section class="w">
+    ${renderSlider(TEMPIETTO_SLIDES)}
+    <div class="card">
+      <h2>Cosa ospita</h2>
+      ${iconList([
+        ['yoga','Pratiche di yoga, meditazione, respiro, costellazioni e piccoli cerchi di ascolto'],
+        ['users','Gruppi raccolti fino a un massimo di 10 persone, esclusivamente in uso diurno'],
+        ['coffee','Pause con tisane dell’Appennino e merende con prodotti locali su richiesta anticipata','bosco'],
+        ['leaf','Non è una sala da convegni: niente feste rumorose o eventi a sorpresa','bosco']
+      ])}
+    </div>
+  </section>
+  <section class="sand"><div class="w">
+    <h2>Tariffe</h2>
+    ${T(['Formula','Durata','Tariffa'],[['Mezza giornata','Minimo 4 ore','90 €'],['Giornata intera','Uso diurno','150 €'],['Ospiti che pernottano','Su richiesta','Sconto fino al 20%']])}
+    <p style="margin-top:12px">${pdfs('temp')}</p>
+  </div></section>
+  <section class="w">
+    <h3>Esplora le camere</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a class="btn o s" href="#camera-persian">Persian Room</a>
+      <a class="btn o s" href="#camera-scia">Camera dello Scià</a>
+      <a class="btn o s" href="#camera-artista">Camera dell’Artista</a>
+      <a class="btn o s" href="#listino-regole">Listino e guida della casa</a>
+    </div>
+  </section>`;
+}
+
+function listinoRegolePage(){
+  return`<section class="hero"><div class="w">
+    <p><a href="#ospitalita">Ospitalità</a> / <span>Listino e Guida della Casa</span></p>
+    <div class="eye">Ospitalità autentica</div>
+    <h1>Listino e Guida della Casa</h1>
+    <div class="room-lead">OOBEH è una casa antica del 1625 che vive di gesti semplici, calore di legna e rispetto reciproco. Qui trovi i ritmi della giornata, le piccole cure per stare bene insieme e i documenti da scaricare.</div>
+  </div></section>
+  <section class="w">
+    <h2>I ritmi della nostra casa</h2>
+    <div class="g4">
+      <div class="rhythm-card"><div class="rhythm-ico">${ICO.key}</div><strong>15:30 – 18:30</strong><span>Check-in · avvisaci il giorno prima per accoglierti al meglio</span></div>
+      <div class="rhythm-card"><div class="rhythm-ico">${ICO.coffee}</div><strong>07:00 – 10:00</strong><span>Colazione lenta con prodotti locali, concordata in anticipo</span></div>
+      <div class="rhythm-card"><div class="rhythm-ico">${ICO.leaf}</div><strong>entro le 11:00</strong><span>Check-out · per un saluto sereno prima di ripartire</span></div>
+      <div class="rhythm-card"><div class="rhythm-ico">${ICO.moon}</div><strong>22:00 – 08:00</strong><span>Quiete notturna · il silenzio del borgo e del bosco</span></div>
+    </div>
+  </section>
+  <section class="sand"><div class="w">
+    <h2>Piccole cure per vivere bene insieme</h2>
+    <div class="g2" style="align-items:stretch">
+      <div class="card">
+        <div class="rule-head">${ic('key','bosco')}<h3>Arrivo, documenti e cura a tavola</h3></div>
+        ${iconList([
+          ['key','Avvisaci il giorno prima del tuo arrivo: ci faremo trovare pronti ad accoglierti.'],
+          ['users','Al check-in ogni ospite presenta un documento valido, di persona.','bosco'],
+          ['leaf','Segnalaci alla prenotazione allergie, intolleranze o esigenze di salute: la casa antica ha scale in pietra e legno.','bosco']
+        ])}
+      </div>
+      <div class="card">
+        <div class="rule-head">${ic('art')}<h3>Murales, scarpe e vita in camera</h3></div>
+        ${iconList([
+          ['art','I murales sono opere dipinte a mano: ti chiediamo di non appoggiare valigie o zaini alle pareti.'],
+          ['leaf','Dopo una passeggiata nel bosco, lascia le scarpe infangate all’ingresso per custodire i pavimenti in legno e pietra.','bosco'],
+          ['coffee','In camera sono benvenuti tè, tisane e un buon calice, mentre per i pasti ti aspettano gli spazi comuni. In casa non si fuma e le candele restano sempre sul loro supporto.','bosco']
+        ])}
+      </div>
+      <div class="card">
+        <div class="rule-head">${ic('flame')}<h3>Stufe a legna e amici a 4 zampe</h3></div>
+        ${iconList([
+          ['flame','Le camere con stufa a legna hanno un manuale illustrato semplice e un rilevatore di monossido di carbonio.'],
+          ['paw','I cani di piccola e media taglia sono benvenuti (+10 € pulizia): avvisaci prima per preparare un incontro sereno con Lady a casa.','bosco'],
+          ['leaf','Gli spazi esterni sono aperti e senza recinzioni, vicini a una strada rurale: tieni sempre d’occhio bambini e cani.','bosco']
+        ])}
+      </div>
+      <div class="card">
+        <div class="rule-head">${ic('coffee','bosco')}<h3>Colazione lenta e tavola del mattino</h3></div>
+        ${iconList([
+          ['coffee','Moka tradizionale, pane fatto in casa da Lucia e, d’inverno, la cucina economica accesa che scalda l’ambiente.'],
+          ['leaf','Ricordati di concordarci in anticipo l’orario di colazione; il salato si prepara su richiesta anticipata.','bosco'],
+          ['home','Non offriamo ristorazione, ma su preavviso mettiamo a disposizione la cucina attrezzata e il barbecue all’aperto a offerta libera.','bosco']
+        ])}
+      </div>
+    </div>
+  </div></section>
+  <section class="w">
+    <h2>Tariffe</h2>
+    ${T(['Camera / spazio','Fascia Bassa feriale (dal 02/11 al 27/03)','Stagione Principale (dal 28/03 al 01/11)','Tutti i weekend dell’anno (ven–sab)'],[
+      ['<b>Persian Room</b> · 1–2 ospiti','90 €','110 €','110 €'],
+      ['<b>Camera dell’Artista</b> · 1–2 ospiti','90 €','110 €','110 €'],
+      ['<b>Camera dello Scià</b> · 2–6 ospiti','da 80 € a 165 €','da 90 € a 185 €','da 90 € a 185 €'],
+      ['<b>Il Tempietto</b> · max 10 (uso diurno)','90 € ½ giornata · 150 € intera','90 € ½ giornata · 150 € intera','90 € ½ giornata · 150 € intera']
+    ])}
+    <p style="font-size:.9rem">Soggiorno settimanale a lungo termine: -10%. Cani piccola/media taglia: +10 € pulizia. Lavatrice 5 €, asciugatrice 5 €, ciclo completo 8 €. Ricarica e-bike gratuita per gli ospiti.</p>
+  </section>
+  <section class="sand"><div class="w">
+    <h2>Documenti da scaricare</h2>
+    <p>Scarica i PDF aggiornati in italiano e in inglese.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+      ${pdfs('list')} ${pdfs('reg')} ${pdfs('col')} ${pdfs('stufa-persian')} ${pdfs('stufa-scia')} ${pdfs('stufa-sala')}
+    </div>
+  </div></section>`;
+}
+
+function teamPage(k){
+  const t=TEAM[k];
+  return`<section class="hero"><div class="w">
+    <p><a href="#chi-siamo">← Chi Siamo</a></p>
+    <div class="eye">${t.role}</div>
+    <h1>${t.n}</h1>
+    <div class="tags">${t.tg.map(x=>`<span>${x}</span>`).join('')}</div>
+  </div></section>
+  <section class="w g2" style="align-items:start">
+    <div>${ph(t.img,'4/5')}</div>
+    <div>
+      ${t.bio.map(p=>`<p style="font-size:1.02rem">${p}</p>`).join('')}
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+        ${t.wa?waBtn(t.waLabel,t.wa,'btn'):''}
+        ${t.links.map(l=>`<a class="btn o" href="${l[1]}">${l[0]} →</a>`).join('')}
+      </div>
+    </div>
+  </section>
+  <section class="sand"><div class="w">
+    <h3>Gli altri Oobehani</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      ${Object.keys(TEAM).filter(x=>x!==k).map(x=>`<a class="btn o s" href="#chi-${x}">${TEAM[x].n}</a>`).join('')}
+    </div>
+  </div></section>`;
+}
+
+/* === PAGINE PRINCIPALI === */
+const V={
+home:()=>`<section class="hero"><div class="w" style="text-align:center">
+  <div class="eye">Vedriano di Canossa · Appennino Reggiano · Dimora del 1625</div>
+  <h1>Qui il cancello <i>non esiste.</i></h1>
+  <p style="max-width:640px;margin:0 auto">OOBEH: una casa nel viaggio, un atelier per l’anima. I nomadi turkmeni chiamano così la casa temporanea lungo il cammino, con tende circolari vicino all’acqua e un fuoco condiviso.</p>
+  <div class="ring">
+    <div class="rr" style="inset:8%"></div>
+    <div class="rr" style="inset:20%"></div>
+    <div class="rr" style="inset:32%"></div>
+    <div class="oc">
+      <svg width="56" height="56" viewBox="0 0 44 44" aria-hidden="true">
+        <path d="M34 9.5A18 18 0 1 0 39 22" fill="none" stroke="#E6D5C0" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M19 35c0-7.5 1.2-12 5.5-17.5M25.5 35c0-7.5-1.2-12-5.5-17.5M22 23.5c-3.2-2.6-5.8-5.2-7.5-9M22 21.5c3.2-2.6 5.8-5.2 7.5-8.5" fill="none" stroke="#FAF8F4" stroke-width="2.3" stroke-linecap="round"/>
+        <circle cx="14" cy="13.5" r="2.8" fill="#E6D5C0"/><circle cx="30" cy="12.5" r="2.8" fill="#E6D5C0"/><circle cx="22.5" cy="9.5" r="2.6" fill="#FAF8F4"/>
+      </svg><br><span style="font-size:.4em;letter-spacing:.1em">ab · acqua</span>
+    </div>
+    ${[
+      [50,9,'Le Camere','Persian Room · Scià · Artista','ospitalita'],
+      [89,38,'Il Tempietto','yoga e meditazione · max 10','il-tempietto'],
+      [74,84,'Cosa facciamo','volontariato · permacultura · arte','cosa-facciamo'],
+      [26,84,'Chi siamo','gli Oobehani · Lady','chi-siamo'],
+      [11,38,'Territorio','Sentiero dei Ducati','territorio']
+    ].map(s=>`<a class="tn" style="left:${s[0]}%;top:${s[1]}%" href="#${s[4]}"><b>${s[2]}</b><small>${s[3]}</small></a>`).join('')}
+  </div>
+  <p><a class="btn big" href="#contatti" data-s="f">Prenota il tuo soggiorno</a></p>
+</div></section>
+
+<section class="w">
+  <div class="quote">«I nomadi turkmeni chiamano Oobeh la casa temporanea che creano lungo il viaggio: un piccolo accampamento di tende circolari vicino a una fonte d’acqua e attorno a un fuoco condiviso, dove sostare, respirare e ripartire.»</div>
+  <p style="max-width:760px;margin:24px auto 0;text-align:center">Il nome custodisce una doppia radice: la parola persiana e indoeuropea <i>ab</i> (acqua) e l’ospitalità sacra dei nomadi turkmeni, per i quali il cancello non esiste. Qui il lusso è essenziale: stufe a legna d’inverno, pareti dipinte da artisti venuti da tutto il mondo, colazioni con prodotti locali e tempo per ascoltarsi.</p>
+</section>
+
+<section class="sand"><div class="w">
+  <h2 style="text-align:center">I due volti di OOBEH</h2>
+  <div class="g2">
+    <div class="card"><div class="badge">${ICO.home}</div><h3>OOBEH Country House</h3><p>Ospitalità, Le Camere di OOBEH e la Sala Multifunzionale: camere dipinte da artisti internazionali, colazioni con prodotti locali, silenzio e natura.</p><a class="btn" href="#ospitalita">Esplora camere, sala e tariffe</a></div>
+    <div class="card"><div class="badge">${ICO.leaf}</div><h3>Cosa facciamo?</h3><p>Volontariato, permacultura e Arte Circolare, verso la futura associazione culturale OOBEH APS (in fase di avvio).</p><a class="btn o" href="#cosa-facciamo">Scopri cosa facciamo</a></div>
+  </div>
+</div></section>
+
+<section class="w">
+  <h2>Le Camere di OOBEH e gli spazi</h2>
+  <div class="g3">
+    <div class="card">${ph(F.persian)}<h3 class="t">Persian Room</h3><p>Doccia a vista, miniatura persiana di Bahareh Farzad e bagno privato con «Rinascita».</p><a href="#camera-persian" style="font-weight:600">Scopri di più →</a></div>
+    <div class="card">${ph(F.scia)}<h3 class="t">Camera dello Scià</h3><p>Per famiglie, gruppi e camminatori, con il murale «Mirage» e bagno privato esterno.</p><a href="#camera-scia" style="font-weight:600">Scopri di più →</a></div>
+    <div class="card">${ph(F.art)}<h3 class="t">Camera dell’Artista</h3><p>Motivi floreali geometrici e l’«Adamo ed Eva» cosmico di Vartán.</p><a href="#camera-artista" style="font-weight:600">Scopri di più →</a></div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <div class="g2">
+      ${ph(F.temp,'16/9')}
+      <div>
+        <div class="eye">Sala Multifunzionale</div>
+        <h3 class="t" style="font-size:1.85rem">Sala Multifunzionale «Il Tempietto»</h3>
+        <p>Pietra antica e legno, fino a 10 persone in uso diurno: uno spazio raccolto e silenzioso per yoga, meditazione, cerchi di ascolto e piccoli laboratori, con pause e tisane con prodotti locali.</p>
+        <a href="#il-tempietto" class="btn o">Scopri di più →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sand"><div class="w">
+  <div class="trust">
+    <div><strong>9.4/10</strong>Booking · 10/10 staff</div>
+    <div><strong>Ecobnb</strong>turismo sostenibile</div>
+    <div><strong>WWOOF</strong>Italia · fattoria ospitante</div>
+    <div><strong>Ducati</strong>Sentiero dei Ducati</div>
+  </div>
+</div></section>
+
+<section class="w" style="text-align:center">
+  <h2>Scrivici per la disponibilità</h2>
+  <p>Prenotazione diretta, senza commissioni.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+    ${waBtn('WhatsApp Soheil',WA1,'btn')}
+    <a class="btn o" href="#contatti">Modulo di contatto</a>
+  </div>
+</section>`,
+
+ospitalita:()=>`<section class="hero"><div class="w">
+  <div class="eye">Ospitalità</div>
+  <h1>Dormire nelle Camere di OOBEH: una casa del 1625</h1>
+  <p style="max-width:760px">Restaurate a mano con calce, pietra locale e legno recuperato, le camere sono decorate da murales site-specific di artisti internazionali. Non camere standardizzate, ma spazi vivi, caldi e ricchi di storie.</p>
+  <div class="chips">
+    <a href="#camera-persian">Persian Room</a>
+    <a href="#camera-scia">Camera dello Scià</a>
+    <a href="#camera-artista">Camera dell’Artista</a>
+    <a href="#il-tempietto">Il Tempietto</a>
+    <a href="#listino-regole">Listino e guida della casa</a>
+  </div>
+  <p><a class="btn big" href="#contatti" data-s="f">Prenota ora</a> <a class="btn o" href="#listino-regole">Listino e guida della casa</a></p>
+</div></section>
+
+<section class="w"><div class="g2">
+  ${Object.keys(RM).map(k=>{
+    const m=RM[k];
+    return`<div class="card">
+      <a href="#camera-${k}" style="text-decoration:none;color:inherit">${ph(F[k==='artista'?'art':k])}<h3 class="t">${m.n}</h3></a>
+      <div class="tags">${m.tg.map(x=>`<span>${x}</span>`).join('')}</div>
+      <p>${m.lead}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a class="btn o s" href="#camera-${k}">Scopri di più →</a>
+        ${m.r?`<a class="btn s" href="#contatti" data-book="${m.book}">Richiedi disponibilità</a>`:''}
+      </div>
+    </div>`;
+  }).join('')}
+</div></section>
+
+<section class="sand"><div class="w g2">
+  <div>
+    <div class="eye">Sala Multifunzionale</div>
+    <h2>«Il Tempietto»: yoga, meditazione e piccole attività</h2>
+    <div class="tags"><span>Max 10 persone</span><span>Solo uso diurno</span><span>Fino a -20% se pernotti</span></div>
+    <p>Una stanza raccolta, calda e silenziosa, tra antiche mura in sasso e legno. Pause con tisane e merende con prodotti locali su richiesta.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a class="btn" href="#il-tempietto">Scopri Il Tempietto →</a>
+      <a class="btn o" href="#contatti" data-book="Sala Multifunzionale «Il Tempietto»">Richiedi disponibilità</a>
+    </div>
+  </div>
+  ${ph(F.temp)}
+</div></section>
+
+<section class="w g2">
+  ${ph(F.lady)}
+  <div>
+    <div class="eye">Amici a quattro zampe</div>
+    <h2>Viaggiare con il tuo cane, e incontrare Lady</h2>
+    <p>I cani di piccola e media taglia sono benvenuti (+10 € per la pulizia extra). In casa vive Lady, la nostra dolce cagnolina: segnalaci il tuo cane alla prenotazione, così prepariamo un primo incontro sereno a casa. Gli spazi esterni e i prati sono aperti e senza recinzioni: tienilo sempre vicino a te.</p>
+  </div>
+</section>
+
+<section class="sand"><div class="w g2">
+  <div>
+    <div class="eye">Colazione con prodotti locali</div>
+    <h2>Un risveglio lento, con la cucina economica a legna</h2>
+    <p>Colazione italiana classica nella sala conviviale: moka tradizionale, tisane ed erbe dell’Appennino, yogurt con granola, pane di casa e il pane fatto in casa da Lucia (<a target="_blank" rel="noopener" href="https://www.instagram.com/il_villino_della_luci/">@il_villino_della_luci</a>). Ricordati di concordarci in anticipo l’orario di colazione; il salato (erbazzone, toast) si prepara su richiesta anticipata.</p>
+    ${pdf('Menu colazione IT-EN','1XaLnKGTVoSwTBy9uVWjzPDWV3DI5Ux4W')}
+  </div>
+  ${ph(F.col)}
+</div></section>
+
+<section class="w">
+  <div class="box"><h3>Cucina e barbecue a disposizione, in autonomia</h3><p>Essendo un B&amp;B non offriamo ristorazione: se preferisci cucinare a casa, la cucina attrezzata e il barbecue all’aperto sono a tua disposizione a offerta libera. Da comunicare assolutamente in anticipo.</p></div>
+  <div class="box"><h3>Sentiero dei Ducati</h3><p>Tappa a Borgo Casale di Vedriano: <b>35 €</b> a posto letto in camerata (Camera dello Scià) · <b>55 €</b> tariffa dedicata in camera matrimoniale, per chi arriva a piedi. Scrivici prima per la disponibilità.</p></div>
+  <p style="margin-top:20px"><a class="btn" href="#listino-regole">Vai a Listino e Guida della Casa →</a></p>
+</section>`,
+
+'cosa-facciamo':()=>`<section class="hero"><div class="w">
+  <div class="eye">Cosa facciamo?</div>
+  <h1>Terra, mani, comunità e arte.</h1>
+  <p style="max-width:740px">OOBEH è un ecosistema rurale vivo: un «Campus Rurale Diffuso» che cresce passo dopo passo tra le pietre di Casale di Vedriano. Guidati dalle tre etiche della permacultura (cura della Terra, cura delle Persone, condivisione equa) intrecciamo quattro percorsi nella visione «Mosaico Appennino».</p>
+</div></section>
+<section class="w">
+  <h2>Le radici e le mani di OOBEH</h2>
+  <div class="g2">
+    <a class="card hub" href="#cosa-volontari">${ph(F.vol)}<div class="badge">${ICO.users}</div><h3>Volontariato</h3><p>Vivere e lavorare con noi: orto, cantieri naturali, cucina e vita comunitaria, da ogni parte del mondo.</p><span class="go">Unisciti a noi →</span></a>
+    <a class="card hub" href="#cosa-permacultura">${ph(F.perm)}<div class="badge">${ICO.leaf}</div><h3>Permacultura e Agricoltura</h3><p>Un’oasi agricola collinare a circa 600 m di altitudine, coltivata cooperando con la natura.</p><span class="go">Esplora l’oasi →</span></a>
+    <a class="card hub" href="#cosa-bioedilizia">${ph(F.bio)}<div class="badge">${ICO.home}</div><h3>Bioedilizia e Progetto Lavori</h3><p>Il restauro in calce, pietra e legno della casa del 1625 e il cantiere dell’Atelier.</p><span class="go">Vedi il cantiere →</span></a>
+    <a class="card hub" href="#cosa-arte">${ph(F.arte)}<div class="badge">${ICO.art}</div><h3>Arte Circolare e OOBEH APS</h3><p>L’arte che abita il borgo, i murales delle camere e la futura associazione culturale.</p><span class="go">Scopri l’arte →</span></a>
+  </div>
+</section>`,
+
+'cosa-volontari':()=>`<section class="hero"><div class="w">
+  <p><a href="#cosa-facciamo">← Cosa facciamo?</a></p>
+  <div class="eye">Cosa facciamo?</div>
+  <h1>Volontariato</h1>
+</div></section>
+<section class="w">
+  <div class="g2">
+    <div>
+      <h2>Programma Volontari: vivere e lavorare con noi</h2>
+      <p>Accogliamo volontari e viaggiatori da tutto il mondo tramite WWOOF Italia, Worldpackers e Workaway per scambio culturale, lavoro condiviso e tavola in comune.</p>
+      ${iconList([
+        ['leaf','Orto, permacultura e cura della terra','bosco'],
+        ['home','Cantieri naturali in calce, pietra e legno','bosco'],
+        ['coffee','Cucina italo-persiana e vita comunitaria'],
+        ['users','Il valore semplice di dirsi «Grazie!»']
+      ])}
+      <p style="margin-top:16px"><a class="btn" href="#contatti" data-book="Volontariato">Scrivici</a></p>
+    </div>
+    ${ph(F.vol)}
+  </div>
+  <div class="box"><h3>Cerchiamo nuovi Oobehani</h3><p>Una piccola famiglia operativa di 4–6 persone che prenda in mano la parte agricola dell’oasi. Se ti risuona, scrivici.</p></div>
+</section>
+<section class="sand"><div class="w">
+  <h2>Manuale dei volontari (PDF)</h2>
+  <p>Tutte le informazioni pratiche sulla vita quotidiana, i ritmi, cosa portare e l’accoglienza a OOBEH.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${pdfs('vol')}</div>
+</div></section>
+<section class="w">
+  <h2>Dove trovarci per candidarti</h2>
+  <p>Puoi leggere le nostre schede ufficiali e inviare la tua candidatura direttamente sui portali dedicati:</p>
+  <div class="g3" style="margin-top:16px">
+    <div class="card"><h3>WWOOF Italia</h3><p style="font-size:.9rem">Fattoria ospitante in Appennino Reggiano: scambio agricolo, orto e vita rurale.</p><a class="btn o s" target="_blank" rel="noopener" href="https://wwoof.it/it/host/51962">Vai al profilo WWOOF →</a></div>
+    <div class="card"><h3>Worldpackers</h3><p style="font-size:.9rem">Esperienze di scambio culturale, bioedilizia e comunità a Casale di Vedriano.</p><a class="btn o s" target="_blank" rel="noopener" href="https://www.worldpackers.com/hosts/community/oobeh-country-house">Vai al profilo Worldpackers →</a></div>
+    <div class="card"><h3>Workaway</h3><p style="font-size:.9rem">Ospitalità condivisa per viaggiatori curiosi, artigiani e amanti della natura.</p><a class="btn o s" target="_blank" rel="noopener" href="https://www.workaway.info/en/host/189291782497">Vai al profilo Workaway →</a></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:32px">
+    <a class="btn o" href="#cosa-facciamo">← Cosa facciamo?</a>
+    <a class="btn" href="#cosa-permacultura">Permacultura e Agricoltura →</a>
+  </div>
+</section>`,
+
+'cosa-permacultura':()=>`<section class="hero"><div class="w">
+  <p><a href="#cosa-facciamo">← Cosa facciamo?</a></p>
+  <div class="eye">Cosa facciamo?</div>
+  <h1>Permacultura e Agricoltura</h1>
+  <div class="room-lead">«La permacultura è progettare paesaggi che imitano i modelli e le relazioni presenti in natura, producendo cibo, fibre ed energia in abbondanza per i bisogni locali.» — David Holmgren</div>
+</div></section>
+<section class="w">
+  <div class="g2">
+    <div>
+      <h2>Cooperare con la natura, a 600 metri sull’Appennino</h2>
+      <p>La nostra oasi rurale collinare a circa 600 m di altitudine è resa resiliente da un antico pozzo privato in mattoni e dalla raccolta delle acque piovane. La progettazione è guidata da entrambi i fondatori, titolari dell’<strong>Attestato Internazionale di Progettazione in Permacultura (PDC 72 ore)</strong> — con Soheil impegnato nel percorso PTM dell’Accademia Italiana di Permacultura — in sinergia con l’<strong>Azienda Agricola Oobeh di Elena Burgio</strong>.</p>
+      <p><a class="btn" href="#contatti" data-book="Volontariato">Scrivici per collaborare</a></p>
+    </div>
+    ${ph(F.perm)}
+  </div>
+  <div class="g2" style="margin-top:24px;align-items:stretch">
+    <div class="card"><h3>Scarpate e zone in pendenza</h3><p>Zero aratura e radici perenni per proteggere il suolo: lavanda, rosmarino, salvia, timo, elicriso, Rosa Damascena, piccoli frutti, frutti antichi e una tartufaia micorrizata.</p></div>
+    <div class="card"><h3>Orto sinergico &amp; Zafferano («Oro Rosso»)</h3><p>Coltivazione biologica con pacciamatura e piante compagne, il Tareh (porro iraniano perenne) e un micro-lotto sperimentale di zafferano.</p></div>
+    <div class="card"><h3>Pollaio e piccoli animali</h3><p>Galline e quaglie per uova fresche e chiusura del ciclo degli scarti vegetali, con piccoli animali da pascolo in prospettiva.</p></div>
+    <div class="card"><h3>Autoproduzioni e filiera corta</h3><p>Pane con pasta madre, yogurt e ricotta da latte crudo, tisane di rosa canina e saponi botanici, in scambio vivo con i produttori locali di Vedriano.</p></div>
+  </div>
+</section>
+<section class="sand"><div class="w">
+  <h2>Micocultura circolare, Farro e linea «Tenzo»</h2>
+  <p style="max-width:820px">Intrecciamo la coltivazione di funghi gourmet su tronco e indoor (Shiitake, Cardoncello, Pioppino, Pleurotus) con i funghi medicinali (Reishi / <i>Ganoderma lucidum</i>, Hericium / Criniera di Leone), cereali antichi e farro, verso la futura Fattoria Didattica.</p>
+  ${T(['Fase','Terra, frutteto e zafferano','Micocultura e linea «Tenzo»'],[
+    ['1 · Mettere le radici','Acqua dal pozzo, orto sinergico e «scheletro perenne» di officinali, rose e piccoli frutti','Stanza pilota per funghi gourmet ed essiccazione artigianale'],
+    ['2 · Consolidamento','Primi raccolti e micro-lotto sperimentale di zafferano','Funghi medicinali (Reishi, Hericium), vasetti e polveri «Tenzo», mercati locali'],
+    ['3 · Piena vitalità e didattica','Frutteto maturo, bulbi moltiplicati, un «Custode della Terra»','Substrati autoprodotti, tronchi outdoor, Fattoria Didattica e corsi']
+  ])}
+</div></section>
+<section class="w">
+  <h2>Le 3 Etiche e i 12 Principi</h2>
+  <div class="g3" style="margin-bottom:18px">
+    <div class="card"><h3>1. Cura della Terra</h3><p style="font-size:.9rem;margin:0">Rigenerare il suolo, custodire l’acqua e proteggere la biodiversità dell’Appennino.</p></div>
+    <div class="card"><h3>2. Cura delle Persone</h3><p style="font-size:.9rem;margin:0">Ospitalità calda, cibo vivo, ascolto e relazioni autentiche.</p></div>
+    <div class="card"><h3>3. Condivisione Equa</h3><p style="font-size:.9rem;margin:0">Ridistribuire il surplus e mettere in circolo saperi, semi e bellezza.</p></div>
+  </div>
+  <details><summary>Scopri i 12 principi di David Holmgren</summary><p style="margin-top:10px">1. Osserva e interagisci · 2. Cattura e conserva l’energia · 3. Ottieni un raccolto · 4. Applica l’autoregolazione e accetta i feedback · 5. Usa e valorizza le risorse rinnovabili · 6. Non produrre rifiuti · 7. Progetta dai modelli ai dettagli · 8. Integra invece di separare · 9. Usa soluzioni piccole e lente · 10. Usa e valorizza la diversità · 11. Usa e valorizza i margini · 12. Rispondi al cambiamento con creatività.</p></details>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:28px">
+    <a class="btn o" href="#cosa-volontari">← Volontariato</a>
+    <a class="btn" href="#cosa-bioedilizia">Bioedilizia e Progetto Lavori →</a>
+  </div>
+</section>`,
+
+'cosa-bioedilizia':()=>`<section class="hero"><div class="w">
+  <p><a href="#cosa-facciamo">← Cosa facciamo?</a></p>
+  <div class="eye">Cosa facciamo?</div>
+  <h1>Bioedilizia e Progetto Lavori</h1>
+</div></section>
+<section class="w">
+  <div class="g2">
+    <div>
+      <h2>Restauro della casa del 1625 e recupero creativo</h2>
+      <p>Una dimora storica in sasso del 1625 restaurata a mano secondo i principi della bioedilizia, della permacultura e della filosofia «VALORIA — recupero creativo di ambienti».</p>
+      ${iconList([
+        ['home','<b>Pareti che respirano</b>: intonaci in calce idraulica naturale NHL 3.5 e terra cruda'],
+        ['art','<b>Memoria e ponte Italia–Iran</b>: travi nutrite con olio di lino crudo e dialogo con la terra cruda persiana («Khesht» e «Kahgel»)'],
+        ['flame','<b>Acqua e calore</b>: antico pozzo, raccolta acque piovane e stufe a legna tradizionali'],
+        ['leaf','<b>Upcycling</b>: porte, assi e finestre di recupero che rinascono come letti, tavoli e arredi d’atelier','bosco']
+      ])}
+      <p><a class="btn" href="#contatti" data-book="Collaborazioni / Stampa">Scrivici</a></p>
+    </div>
+    ${ph(F.bio)}
+  </div>
+  ${T(['Spazio','Stato','Cosa succede'],[
+    ['Casa del 1625 e Sala «Il Tempietto»','Già restaurata e attiva','Calce, pietra e legno recuperato: B&B, camere dipinte, sala olistica'],
+    ['Rudere in pietra: Atelier al 1° piano e Seconda Camera','Cantiere prioritario, legato a OOBEH APS','Tetto, 2 solai, murature, impianti e «La Scala delle Anime in Cammino» (9 gradini, 295 mattoni incisi)'],
+    ['Forno a legna e pergolato all’aperto','Prossima realizzazione','Forno in muratura e cucina esterna sotto l’uva fragola'],
+    ['Fienile, portico e chalet in legno','Visione del Campus Rurale','Ristrutturazione energetica con fotovoltaico, laboratorio sotto il portico, 2 chalet ecologici']
+  ])}
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:28px">
+    <a class="btn o" href="#cosa-permacultura">← Permacultura e Agricoltura</a>
+    <a class="btn" href="#cosa-arte">Arte Circolare e OOBEH APS →</a>
+  </div>
+</section>`,
+
+'cosa-arte':()=>`<section class="hero"><div class="w">
+  <p><a href="#cosa-facciamo">← Cosa facciamo?</a></p>
+  <div class="eye">Cosa facciamo?</div>
+  <h1>Arte Circolare e OOBEH APS</h1>
+</div></section>
+<section class="w">
+  <div class="g2">
+    <div>
+      <h2>Progetto Artistico Circolare: l’arte che abita il borgo</h2>
+      <p>L’arte esce dai circuiti chiusi delle città per entrare nella vita rurale, rigenerare antichi edifici in pietra e creare legami tra artisti internazionali, abitanti del borgo e viaggiatori. Il ciclo etico è trasparente: 50% all’artista, 30% all’associazione e 20% al «Fondo Mosaico», per borse di residenza ad artisti da Paesi extra-europei o da contesti di conflitto.</p>
+      <p><a class="btn" href="#contatti" data-book="Arte Circolare / OOBEH APS">Scrivici per Arte Circolare / APS</a></p>
+    </div>
+    ${ph(F.arte)}
+  </div>
+  ${T(['Spazio','Opere permanenti','Artisti'],[
+    ['Camera dello Scià','«Mirage» · «Elafocentaura» nel bagno esterno','Bahareh Farzad (Iran) e Karin (USA/Israele)'],
+    ['Persian Room','«Donna, Vita, Libertà» · «Khosrow e Shirin» · «Rinascita»','Bahareh Farzad (Iran) · Claudio Dagrezio (Italia)'],
+    ['Camera dell’Artista','«Fiori Geometrici» · «Adamo ed Eva nel Cosmo Stellare»','4 volontarie (Rep. Ceca) · Vartán (Cile)'],
+    ['La Stanza Singola (attualmente chiusa)','«Flora locale, Campanile e Chiesa di Vedriano»','Leo (Inghilterra)']
+  ])}
+  <div class="box">
+    <h3>OOBEH — L’Atelier Nomade dell’Anima APS · in fase di avvio</h3>
+    <p>L’associazione non è ancora ufficialmente avviata: stiamo finalizzando Statuto, percorso con il CSV Emilia e il Terzo Settore (RUNTS), Comitato Artistico e la campagna di crowdfunding civico «La Scala delle Anime in Cammino» (5 pacchetti, da 35 a 500 €). Quando sarà avviata, i soci potranno partecipare ai laboratori con una quota annuale indicativa di 20 € e copertura assicurativa. Le attività saranno in spazi distinti dal B&amp;B: gli ospiti non hanno alcun obbligo di tesseramento.</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:28px">
+    <a class="btn o" href="#cosa-bioedilizia">← Bioedilizia e Progetto Lavori</a>
+    <a class="btn" href="#cosa-facciamo">Tutte le sezioni →</a>
+  </div>
+</section>`,
+
+'chi-siamo':()=>`<section class="hero"><div class="w">
+  <div class="eye">Chi siamo</div>
+  <h1>Due percorsi, una casa di pietra, un ponte tra culture.</h1>
+  <div class="quote" style="margin-top:20px">«Io creerò il luogo che a me è mancato: una casa dalle porte sempre aperte, dove l’arte, il corpo e la terra possano nutrire chiunque arrivi.»</div>
+</div></section>
+<section class="w">
+  <p style="max-width:760px">Abbiamo raccolto un’eredità lunga quattro secoli: pietra dopo pietra, trave dopo trave, restaurata con calce naturale, legno e rispetto. Chiamiamo «Oobehani» chi abita, custodisce o porta con sé lo spirito di questo luogo. Clicca su ciascun profilo per conoscere la nostra storia.</p>
+  <div class="g4">
+    ${Object.keys(TEAM).map(k=>{
+      const t=TEAM[k];
+      return`<a class="card hub" href="#chi-${k}">${ph(t.img,'4/5')}<h3>${t.n}</h3><p style="font-size:.86rem">${t.role}</p><span class="go">Leggi il profilo →</span></a>`;
+    }).join('')}
+  </div>
+</section>
+<section class="sand"><div class="w">
+  <h2>Gli artisti e gli Oobehani di passaggio</h2>
+  <p>Decine di artisti e volontari da Iran, Italia, Repubblica Ceca, Cile, Inghilterra, Spagna, Stati Uniti, Francia e Paesi Bassi hanno lasciato un segno: Bahareh Farzad e Karin («Mirage»), Claudio Dagrezio («Rinascita»), Vartán («Adamo ed Eva»), le artiste ceche della Camera dell’Artista e Leo.</p>
+  <div class="box"><h3>Cerchiamo nuovi Oobehani</h3><p>Una piccola famiglia operativa di 4–6 persone che prenda in mano la parte agricola dell’oasi. Se ti risuona, scrivici dalla pagina Contatti.</p><a class="btn" href="#contatti" data-book="Volontariato">Scrivici</a></div>
+</div></section>`,
+
+territorio:()=>`<section class="hero"><div class="w g2">
+  <div>
+    <div class="eye">Territorio</div>
+    <h1>Vedriano di Canossa: pietra antica, boschi e silenzi d’Appennino</h1>
+    <p>A circa 600 m di altitudine, nel Paesaggio Protetto della Collina Reggiana – Terre di Matilde, direttamente sul Sentiero dei Ducati.</p>
+    <p>${pdfs('terr')}</p>
+  </div>
+  ${ph(F.ter)}
+</div></section>
+<section class="w">
+  <h2>Castelli, rocche e luoghi di poesia</h2>
+  <div class="g4">
+    ${[
+      ['Castello di Canossa','18–20 min in auto','Dove nel 1077 Matilde mediò l’incontro tra Enrico IV e Gregorio VII.'],
+      ['Rossena e Rossenella','15–18 min in auto','Fortezza su rupe color rame nella Riserva di Campotrera.'],
+      ['Tempietto del Petrarca','12–15 min in auto','A Selvapiana, dove Petrarca trovò pace per il poema «Africa».'],
+      ['Borgo di Votigno','20–22 min in auto','Borgo medievale in pietra, la Casa del Tibet.']
+    ].map(c=>`<div class="card"><h3>${c[0]}</h3><div class="tags"><span>${c[1]}</span></div><p style="font-size:.9rem">${c[2]}</p></div>`).join('')}
+  </div>
+  <h2 style="margin-top:44px">Quattro percorsi trekking ad anello</h2>
+  ${T(['Percorso','Sigle e dati','Cosa incontri'],[
+    ['<b>1. Vedriano, Monte Cavaliere e Monte Staffola</b><br>partenza da OOBEH','SD · 12–15 km · 4–5 h · media (E)','Creste panoramiche, Roncaglio, Roncovetro, Borzano e il Mulino di Chichino.'],
+    ['<b>2. Panchine Giganti</b><br>da Trinità o da casa','CAI 640 + SD · 6 km · 2 h · facile','Big Bench #280 di Trinità e #212 di Canossa/Albareto, vista a 360°.'],
+    ['<b>3. Castelli e Rupe di Campotrera</b>','SM + SD + CAI 632A/632B · 8 km · 3–4 h','Canossa, Rossena e Rossenella lungo il Sentiero Geologico.'],
+    ['<b>4. Val Tassobbio, mulini e Cascata del Rio Tassaro</b>','CAI 650/650A + SM · 9,5 km · 3,5 h','Vecchi mulini, Castello di Sarzano e la cascata di 7 m a Scalucchia.']
+  ])}
+  <p>Chiedici sempre prima di partire: conosciamo le varianti e le condizioni del terreno dopo la pioggia.</p>
+</section>
+<section class="sand"><div class="w">
+  <h2>Sapori della terra</h2>
+  <p style="max-width:780px">A Pietranera il forno di Lucia sforna pane a lievitazione naturale; la Latteria Sociale Selvapiana trasforma il latte dei pascoli in Parmigiano Reggiano di montagna; attorno al borgo piccole realtà contadine offrono miele, cereali antichi, castagne, legumi, olio e vini naturali. Chiedici prima di ripartire: ti indichiamo le loro porte.</p>
+  <h2 style="margin-top:36px">Servizi essenziali a Trinità · 5 minuti</h2>
+  <div class="g4">
+    ${[['Alimentari','Lupo Mangiafrutta, SP 79 / Via Trinità'],['Forno','Forno Trinità e Bar Ristorante Notari, Via Trinità'],['Farmacia','Via Trinità 47 · 0522 1701274'],['Poste','Via Trinità 86 · 0522 1861356']].map(c=>`<div class="card"><h3>${c[0]}</h3><p style="font-size:.9rem">${c[1]}</p></div>`).join('')}
+  </div>
+</div></section>
+<section class="w">
+  <h2>Dove mangiare intorno a noi</h2>
+  <p>Tempi reali passando da Trinità. Su richiesta prenotiamo noi il tavolo.</p>
+  ${T(['Locale','Distanza','Cucina'],[
+    ['<b>La Villa</b> · Via Vedriano 270','100 m a piedi','Cucina emiliana in antica corte in pietra. Chiuso lun e mar.'],
+    ['<b>Bar Ristorante Notari</b> · Trinità','5 min in auto','Cucina reggiana tradizionale. Chiuso il martedì.'],
+    ['<b>Ristorante Il Giglio</b> · Ciano d’Enza','18–20 min','Tortelli, erbazzone, gnocco fritto. Chiuso il mercoledì.'],
+    ['<b>Bar Pera</b> · Ciano d’Enza','18–20 min','Pasticceria, gelateria e aperitivi. Chiuso il lunedì.'],
+    ['<b>Tudor’s Coffee and Drinks</b> · Ciano d’Enza','20–22 min','Bar e aperitivi con ampio parcheggio.']
+  ])}
+  <div class="box"><h3>Campus Rurale Diffuso</h3><p>Il domani di OOBEH: un forno a legna all’aperto, spazi di co-working rurale e l’ospitalità diffusa nel fienile in pietra recuperato.</p></div>
+</section>`,
+
+contatti:()=>`<section class="hero"><div class="w">
+  <div class="eye">Contatti</div>
+  <h1>Siamo qui per accoglierti</h1>
+  <p>OOBEH Country House — Località Casale di Vedriano, Via Vedriano 83, 42026 Canossa (RE)</p>
+</div></section>
+<section class="w g2" style="align-items:start">
+  <div class="card">
+    <h3>Scrivici</h3>
+    <form id="f">
+      <label for="opt">Di cosa vorresti parlarci?</label>
+      <select id="opt">
+        <optgroup label="Soggiorni e Spazi">
+          <option value="Persian Room">Persian Room</option>
+          <option value="Camera dello Scià">Camera dello Scià</option>
+          <option value="Camera dell’Artista">Camera dell’Artista</option>
+          <option value="La Stanza Singola" disabled>La Stanza Singola (attualmente chiusa)</option>
+          <option value="Camminatori">Camminatori</option>
+          <option value="Sala Multifunzionale «Il Tempietto»">Sala Multifunzionale «Il Tempietto»</option>
+        </optgroup>
+        <optgroup label="Progetti e Comunità">
+          <option value="Volontariato">Volontariato</option>
+          <option value="Arte Circolare / OOBEH APS">Arte Circolare / OOBEH APS</option>
+          <option value="Collaborazioni / Stampa">Collaborazioni / Stampa</option>
+        </optgroup>
+      </select>
+      <div class="selected-pill" id="selBox">Camera / Spazio selezionato: <b id="selVal">Persian Room</b></div>
+      <div id="hint" class="tags"></div>
+
+      <label for="cName">Nome e Cognome</label>
+      <input id="cName" required placeholder="Il tuo nome e il tuo cognome 😊">
+
+      <label for="cEmail">Email</label>
+      <input id="cEmail" required type="email" placeholder="La tua email">
+
+      <label for="cPhone">Numero di telefono</label>
+      <input id="cPhone" type="tel" placeholder="Per favore il tuo numero di telefono">
+
+      <label for="cMsg">Messaggio</label>
+      <textarea id="cMsg" rows="4" placeholder="Quello che vorresti sapere..."></textarea>
+
+      <p style="font-size:.8rem;margin-top:8px"><b>Nota sulla privacy:</b> per la tua sicurezza non inviare copie o foto di documenti d’identità tramite questo modulo o via WhatsApp. L’identificazione avviene di persona al check-in.</p>
+
+      <div class="ck"><input type="checkbox" required><span>Dichiaro di aver letto e compreso l’<a href="#" data-d="priv">Informativa sulla Privacy</a> relativa al trattamento dei miei dati per gestire questa richiesta.</span></div>
+      <div class="ck"><input type="checkbox"><span>Se nel messaggio ho indicato volontariamente allergie, intolleranze o esigenze di salute, presto il mio consenso esplicito al loro trattamento solo per garantirmi un’accoglienza sicura (revocabile).</span></div>
+      <div class="ck" id="aps" hidden><input type="checkbox"><span>Desidero essere ricontattato una sola volta quando OOBEH APS sarà costituita.</span></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+        <button class="btn" type="submit">Invia richiesta</button>
+        <a class="btn o" id="waFormBtn" target="_blank" rel="noopener" href="${WA1}">${WA_ICO}<span>Invia via WhatsApp</span></a>
+      </div>
+      <div id="ok" style="margin-top:12px;color:var(--bosco);font-weight:600;font-size:.9rem"></div>
+    </form>
+  </div>
+
+  <div>
+    <div class="card">
+      <h3>Recapiti</h3>
+      <p>
+        Email principale: <a href="mailto:info@oobeh.it"><b>info@oobeh.it</b></a><br>
+        Fisso: <a href="tel:+3905221232022"><b>+39 0522 123 2022</b></a><br>
+        Soheil (tel/WhatsApp): <b>+39 388 625 3511</b><br>
+        Elena (accoglienza): <b>+39 320 962 7690</b><br>
+        <small>soheiltayebirad@gmail.com · elenaburgio96@gmail.com</small>
+      </p>
+      ${ext}
+    </div>
+  </div>
+</section>
+${DLS}
+<section class="sand"><div class="w">
+  <h2>Come arrivare</h2>
+  <div class="box"><b>Passa sempre da Trinità!</b> Google Maps propone spesso una scorciatoia collinare molto più stretta. Imposta come prima tappa «Trinità, Canossa (RE)» e solo lì prosegui verso Via Vedriano 83.</div>
+  <div class="g2" style="align-items:start">
+    <div>
+      ${[
+        ['Da Ciano d’Enza segui la SP 513R (Val d’Enza) verso Castelnovo ne’ Monti / Vetto fino a Cerezzola.'],
+        ['A Cerezzola gira a sinistra sulla SP 79 e sali fino a Trinità.'],
+        ['A Trinità segui le indicazioni per Vedriano su Via Vedriano (2–3 km panoramici).'],
+        ['Prosegui fino a Casale di Vedriano: OOBEH è al civico 83, circa 100 m prima del Ristorante La Villa.']
+      ].map((s,i)=>`<div class="step"><b>${i+1}</b><span>${s[0]}</span></div>`).join('')}
+      <p>A circa 35 min da Reggio Emilia e 45 da Parma. A piedi: tappa del Sentiero dei Ducati.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a class="btn" target="_blank" rel="noopener" href="${GM}">Apri su Google Maps</a>
+        ${pdf('Come arrivare IT','1ToHLxyY2vFeO9ZXhlMAVKgHO3gZoKBHI')}
+        ${pdf('How to reach us EN','1TsNWuz7LIrRugvr32YCqqbmw7XnHG7B-')}
+      </div>
+    </div>
+    ${ph(F.mappa,'4/3')}
+  </div>
+</div></section>`
+};
+
+/* === MEGA-DRAWER STILE UBER (SOLO OSPITALITÀ E COSA FACCIAMO?) === */
+const MEGA={
+  ospitalita:{
+    title:'Ospitalità',
+    all:'#ospitalita',
+    allLabel:'Esplora tutta Ospitalità →',
+    items:[
+      ['Persian Room','#camera-persian','Matrimoniale, doccia a vista e bagno privato'],
+      ['Camera dello Scià','#camera-scia','2–5 posti (fino a 6), famiglie, gruppi e camminatori'],
+      ['Camera dell’Artista','#camera-artista','1–2 ospiti, colori e murale cosmico'],
+      ['La Stanza Singola','#camera-singola','Attualmente chiusa'],
+      ['Sala Multifunzionale «Il Tempietto»','#il-tempietto','Yoga, meditazione e piccole attività · max 10'],
+      ['Listino e guida della casa','#listino-regole','Tariffe, orari, regole e PDF']
+    ],
+    sideTitle:'Prenota in diretta',
+    sideText:'Nessuna commissione: scrivici per la disponibilità delle camere o de Il Tempietto.'
+  },
+  'cosa-facciamo':{
+    title:'Cosa facciamo?',
+    all:'#cosa-facciamo',
+    allLabel:'Vai alla panoramica →',
+    items:[
+      ['Volontariato','#cosa-volontari','Vivere e lavorare con noi da tutto il mondo'],
+      ['Permacultura e Agricoltura','#cosa-permacultura','Oasi agricola, orto sinergico e micocultura'],
+      ['Bioedilizia e Progetto Lavori','#cosa-bioedilizia','Restauro della casa del 1625 e Atelier'],
+      ['Arte Circolare e OOBEH APS','#cosa-arte','Murales e futura associazione culturale']
+    ],
+    sideTitle:'Unisciti a OOBEH',
+    sideText:'Vuoi candidarti come volontario o collaborare ai nostri progetti? Scrivici.'
+  }
+};
+
+const NAV_ITEMS=[
+  {id:'home',label:'Home'},
+  {id:'ospitalita',label:'Ospitalità',mega:true},
+  {id:'cosa-facciamo',label:'Cosa facciamo?',mega:true},
+  {id:'chi-siamo',label:'Chi Siamo'},
+  {id:'territorio',label:'Territorio'},
+  {id:'contatti',label:'Contatti'}
+];
+
+let megaKey=null,megaCloseTimer=null;
+const isDesktopHover=()=>window.matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches;
+
+function openMega(k){
+  if(!MEGA[k])return;
+  if(megaCloseTimer){clearTimeout(megaCloseTimer);megaCloseTimer=null;}
+  megaKey=k;
+  const d=MEGA[k];
+  const panel=document.getElementById('megaPanel');
+  panel.innerHTML=`<div class="mega-grid">
+    <div>
+      <div class="mega-items">
+        ${d.items.map(x=>`<a class="mega-card" href="${x[1]}"><b>${x[0]}</b><small>${x[2]}</small></a>`).join('')}
+      </div>
+      <div class="mega-foot">
+        <a href="${d.all}" style="font-weight:700;text-decoration:none">${d.allLabel}</a>
+        <button type="button" class="btn o s" id="megaCloseBtn">Chiudi</button>
+      </div>
+    </div>
+    <div class="mega-side">
+      <div><h4>${d.sideTitle}</h4><p>${d.sideText}</p></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a class="btn s" href="#contatti">Richiedi disponibilità</a>
+        ${waBtn('WhatsApp OOBEH',WA1,'btn o s')}
+      </div>
+    </div>
+  </div>`;
+  panel.classList.add('open');
+  document.getElementById('megaBackdrop').classList.add('show');
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('open',el.dataset.mega===k));
+  document.getElementById('megaCloseBtn').onclick=closeMega;
+}
+function scheduleCloseMega(){
+  if(megaCloseTimer)clearTimeout(megaCloseTimer);
+  megaCloseTimer=setTimeout(closeMega,190);
+}
+function closeMega(){
+  if(megaCloseTimer){clearTimeout(megaCloseTimer);megaCloseTimer=null;}
+  megaKey=null;
+  document.getElementById('megaPanel').classList.remove('open');
+  document.getElementById('megaBackdrop').classList.remove('show');
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('open'));
+}
+
+function buildNav(activeRoute){
+  const nav=document.getElementById('nav');
+  nav.innerHTML=NAV_ITEMS.map(it=>{
+    const on=(it.id===activeRoute)
+      ||(it.id==='ospitalita'&&(activeRoute.startsWith('camera-')||activeRoute==='il-tempietto'||activeRoute==='listino-regole'))
+      ||(it.id==='cosa-facciamo'&&activeRoute.startsWith('cosa-'))
+      ||(it.id==='chi-siamo'&&activeRoute.startsWith('chi-'));
+    if(!it.mega){
+      return`<div class="nav-item"><a class="nav-link ${on?'on':''}" href="#${it.id}">${it.label}</a></div>`;
+    }
+    return`<div class="nav-item" data-mega="${it.id}">
+      <a class="nav-link ${on?'on':''}" href="#${it.id}">${it.label}</a>
+      <button type="button" class="nav-caret" data-caret="${it.id}" aria-label="Apri menu ${it.label}">▾</button>
+    </div>`;
+  }).join('');
+
+  nav.querySelectorAll('.nav-item[data-mega]').forEach(el=>{
+    const k=el.dataset.mega;
+    el.onmouseenter=()=>{if(isDesktopHover())openMega(k);};
+    el.onmouseleave=()=>{if(isDesktopHover())scheduleCloseMega();};
+    el.querySelector('.nav-caret').onclick=e=>{
+      e.preventDefault();e.stopPropagation();
+      if(megaKey===k)closeMega();else openMega(k);
+    };
+  });
+
+  const panel=document.getElementById('megaPanel');
+  panel.onmouseenter=()=>{if(megaCloseTimer){clearTimeout(megaCloseTimer);megaCloseTimer=null;}};
+  panel.onmouseleave=()=>{if(isDesktopHover())scheduleCloseMega();};
+
+  // Mobile Drawer
+  const mob=document.getElementById('mobDrawer');
+  mob.innerHTML=NAV_ITEMS.map(it=>{
+    if(!it.mega){
+      return`<a class="mob-link" href="#${it.id}">${it.label}</a>`;
+    }
+    const sub=MEGA[it.id].items.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('');
+    return`<button type="button" class="mob-link" data-macc="${it.id}"><span>${it.label}</span><span>+</span></button>
+      <div class="mob-sub" id="msub-${it.id}"><a href="#${it.id}"><b>Vai a ${it.label}</b></a>${sub}</div>`;
+  }).join('');
+  mob.querySelectorAll('[data-macc]').forEach(b=>{
+    b.onclick=()=>{
+      const s=document.getElementById('msub-'+b.dataset.macc);
+      const op=s.classList.toggle('open');
+      b.lastElementChild.textContent=op?'−':'+';
+    };
+  });
+}
+
+/* === MODALI LEGALI (PRIVACY & COOKIE) === */
+const D={
+  priv:'<h3>Privacy Policy</h3><p>Titolare del trattamento: Soheil Tayebi Rad (OOBEH Country House, Via Vedriano 83, 42026 Canossa RE · C.F. TYBSHL87E03Z224L · Email: info@oobeh.it). I dati forniti nel modulo contatti sono trattati esclusivamente per rispondere alle richieste di soggiorno, informazioni o volontariato ai sensi del GDPR (Reg. UE 2016/679). Nessun documento d’identità va inviato online.</p>',
+  cook:'<h3>Cookie Policy</h3><p>Questo sito statico non utilizza cookie di profilazione né di tracciamento di terze parti e non incorpora mappe iframe invasive. Per questo motivo non è necessario alcun banner invasivo dei cookie.</p>'
+};
+
+/* === ROUTER UNIFICATO (ZERO DOPPI RENDER, 100% FUNZIONANTE IN PREVIEW) === */
+const H={
+  'Persian Room':'Date · 1–2 ospiti · orario colazione · cane',
+  'Camera dello Scià':'Date · 2–6 ospiti · orario colazione · cane',
+  'Camera dell’Artista':'Date · 1–2 ospiti · orario colazione · cane',
+  'Camminatori':'Data tappa · numero camminatori · camerata o matrimoniale',
+  'Sala Multifunzionale':'Data · mezza/intera giornata · attività · partecipanti (max 10)',
+  'Volontariato':'Periodo · interessi · breve presentazione',
+  'Arte Circolare':'Disciplina o aggiornamenti APS · portfolio',
+  'Collaborazioni':'Organizzazione/testata · proposta'
+};
+
+let currentRoute='home',prefillBook=null,suppressHash=false;
+
+function resolveRoute(r){
+  if(!r)return'home';
+  const clean=r.replace(/^#/,'');
+  if(V[clean])return clean;
+  if(clean==='il-tempietto')return'il-tempietto';
+  if(clean==='listino-regole')return'listino-regole';
+  if(clean.startsWith('camera-')&&RM[clean.slice(7)])return clean;
+  if(clean.startsWith('chi-')&&TEAM[clean.slice(4)])return clean;
+  return'home';
+}
+
+function navigate(route,anchorId=null,bookVal=null){
+  const target=resolveRoute(route);
+  if(bookVal)prefillBook=bookVal;
+  closeMega();
+  document.getElementById('mobDrawer').classList.remove('open');
+  document.getElementById('mobBtn').setAttribute('aria-expanded','false');
+
+  if(location.hash!=='#'+target){
+    suppressHash=true;
+    try{history.replaceState(null,'','#'+target);}catch(e){location.hash='#'+target;}
+    setTimeout(()=>{suppressHash=false;},40);
+  }
+  currentRoute=target;
+  render(anchorId);
+}
+
+function render(anchorId=null){
+  stopSlider();
+  const p=currentRoute;
+  let html='';
+  let activeSlides=null;
+
+  if(V[p])html=V[p]();
+  else if(p==='il-tempietto'){html=tempiettoPage();activeSlides=TEMPIETTO_SLIDES;}
+  else if(p==='listino-regole'){html=listinoRegolePage();}
+  else if(p.startsWith('camera-')){const k=p.slice(7);html=roomPage(k);activeSlides=RM[k].slides;}
+  else if(p.startsWith('chi-')){html=teamPage(p.slice(4));}
+  else html=V.home();
+
+  document.getElementById('m').innerHTML=html+(p==='contatti'?'':BAND);
+  document.getElementById('fab').style.display=p==='contatti'?'none':'';
+  buildNav(p);
+
+  if(activeSlides)initSlider(activeSlides);
+
+  // Modulo Contatti intelligente
+  if(p==='contatti'){
+    const o=document.getElementById('opt');
+    const selVal=document.getElementById('selVal');
+    const hint=document.getElementById('hint');
+    const aps=document.getElementById('aps');
+    const waFormBtn=document.getElementById('waFormBtn');
+    const f=document.getElementById('f');
+    const ok=document.getElementById('ok');
+
+    if(prefillBook){
+      const match=[...o.options].find(opt=>opt.value===prefillBook&&!opt.disabled);
+      if(match)o.value=match.value;
+      prefillBook=null;
+    }
+
+    const syncForm=()=>{
+      selVal.textContent=o.value;
+      const entry=Object.entries(H).find(([k])=>o.value.startsWith(k));
+      hint.innerHTML=entry?`<span>${entry[1]}</span>`:'';
+      aps.hidden=!o.value.startsWith('Arte Circolare');
+      const nome=document.getElementById('cName').value||'';
+      const msg=document.getElementById('cMsg').value||'';
+      const txt=`Ciao OOBEH! Ti scrivo per: ${o.value}.${nome?' Nome: '+nome+'.':''}${msg?' '+msg:''}`;
+      waFormBtn.href=WA1+'?text='+encodeURIComponent(txt);
+    };
+    o.onchange=syncForm;
+    document.getElementById('cName').oninput=syncForm;
+    document.getElementById('cMsg').oninput=syncForm;
+    syncForm();
+
+    f.onsubmit=e=>{
+      e.preventDefault();
+      syncForm();
+      ok.innerHTML=`Richiesta pronta per <b>${o.value}</b>! In questa anteprima l’invio email è simulato: puoi inviarla subito usando il pulsante WhatsApp qui accanto.`;
+    };
+  }
+
+  if(anchorId){
+    setTimeout(()=>{
+      const el=document.getElementById(anchorId);
+      if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    },40);
+  }else{
+    window.scrollTo(0,0);
+  }
+}
+
+/* === EVENTI GLOBALI === */
+document.getElementById('mobBtn').onclick=()=>{
+  const d=document.getElementById('mobDrawer');
+  const op=d.classList.toggle('open');
+  document.getElementById('mobBtn').setAttribute('aria-expanded',String(op));
+};
+document.getElementById('megaBackdrop').onclick=closeMega;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMega();});
+
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-d]');
+  if(d){
+    e.preventDefault();
+    document.getElementById('dc').innerHTML=D[d.dataset.d];
+    document.getElementById('dlg').showModal();
+    return;
+  }
+  const a=e.target.closest('a[href^="#"]');
+  if(a){
+    const href=a.getAttribute('href');
+    if(href==='#')return;
+    e.preventDefault();
+    navigate(href,a.dataset.s||null,a.dataset.book||null);
+  }
+});
+
+window.addEventListener('hashchange',()=>{
+  if(suppressHash)return;
+  currentRoute=resolveRoute(location.hash);
+  render();
+});
+
+// Avvio iniziale
+currentRoute=resolveRoute(location.hash||'home');
+render();
+</script>
+</body>
+</html>
